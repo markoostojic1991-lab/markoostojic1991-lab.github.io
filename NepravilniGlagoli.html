@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepravilni glagoli – kviz</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#5d6677;--line:#d9d5ca;--acc:#b3202a;--ok:#1f7a45;--okbg:#e3f3e9;--bad:#b3202a;--badbg:#fbe6e6;--gold:#c98a00;--onacc:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#15181f;--card:#1e222c;--ink:#eceef3;--mut:#9aa3b5;--line:#343a49;--acc:#ef6a72;--ok:#6fd49b;--okbg:#17352a;--bad:#ff8c92;--badbg:#3b2024;--gold:#e8b53a;--onacc:#15181f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;margin:.2em 0 .1em}h2{font-size:1.05rem;margin:1.4em 0 .5em}
+.sub{color:var(--mut);margin:0 0 1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--acc);color:var(--onacc);border-color:var(--acc);width:100%;margin-top:16px;font-weight:bold}
+.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.q{font-size:1.7rem;margin:.5em 0 .2em;font-weight:bold}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.ans{display:grid;gap:10px}.ans button{text-align:left}
+.ans button.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ans button.bad,.fb.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{border:1px solid;border-radius:10px;padding:12px;margin-top:14px}
+.row{display:flex;gap:10px}.row button{flex:1}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.95rem}
+td,th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+.score{font-size:2.6rem;font-weight:bold;margin:.1em 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Format: infinitiv|Präsens (er/sie/es)|Partizip II|h=haben, s=sein|srpski
+const RAW=`backen|bäckt|gebacken|h|peći (kolač)
+befehlen|befiehlt|befohlen|h|narediti
+beginnen|beginnt|begonnen|h|početi
+beißen|beißt|gebissen|h|ugristi
+beschließen|beschließt|beschlossen|h|odlučiti
+besitzen|besitzt|besessen|h|posedovati
+betrügen|betrügt|betrogen|h|prevariti
+beweisen|beweist|bewiesen|h|dokazati
+biegen|biegt|gebogen|h|savijati
+bieten|bietet|geboten|h|ponuditi
+binden|bindet|gebunden|h|vezati
+bitten|bittet|gebeten|h|moliti
+blasen|bläst|geblasen|h|duvati
+bleiben|bleibt|geblieben|s|ostati
+braten|brät|gebraten|h|peći (meso)
+brechen|bricht|gebrochen|h|slomiti
+brennen|brennt|gebrannt|h|goreti
+bringen|bringt|gebracht|h|doneti
+denken|denkt|gedacht|h|misliti
+dürfen|darf|gedurft|h|smeti
+empfangen|empfängt|empfangen|h|dočekati
+empfehlen|empfiehlt|empfohlen|h|preporučiti
+enthalten|enthält|enthalten|h|sadržati
+entscheiden|entscheidet|entschieden|h|odlučiti
+entstehen|entsteht|entstanden|s|nastati
+erfahren|erfährt|erfahren|h|saznati
+erfinden|erfindet|erfunden|h|izmisliti
+erhalten|erhält|erhalten|h|dobiti
+erkennen|erkennt|erkannt|h|prepoznati
+erschrecken|erschrickt|erschrocken|s|uplašiti se
+erwerben|erwirbt|erworben|h|steći
+erziehen|erzieht|erzogen|h|vaspitavati
+essen|isst|gegessen|h|jesti
+fahren|fährt|gefahren|s|voziti se
+fallen|fällt|gefallen|s|pasti
+fangen|fängt|gefangen|h|uhvatiti
+finden|findet|gefunden|h|naći
+fliegen|fliegt|geflogen|s|leteti
+fliehen|flieht|geflohen|s|pobeći
+fließen|fließt|geflossen|s|teći
+fressen|frisst|gefressen|h|žderati
+frieren|friert|gefroren|h|zebsti
+gebären|gebärt|geboren|h|roditi
+geben|gibt|gegeben|h|dati
+gedeihen|gedeiht|gediehen|s|uspevati
+gefallen|gefällt|gefallen|h|sviđati se
+gehen|geht|gegangen|s|ići
+gelingen|gelingt|gelungen|s|uspeti
+gelten|gilt|gegolten|h|važiti
+genießen|genießt|genossen|h|uživati
+geschehen|geschieht|geschehen|s|desiti se
+gewinnen|gewinnt|gewonnen|h|pobediti
+gießen|gießt|gegossen|h|politi
+gleichen|gleicht|geglichen|h|ličiti
+gleiten|gleitet|geglitten|s|klizati
+graben|gräbt|gegraben|h|kopati
+greifen|greift|gegriffen|h|zgrabiti
+haben|hat|gehabt|h|imati
+halten|hält|gehalten|h|držati
+hängen|hängt|gehangen|h|visiti
+heben|hebt|gehoben|h|podići
+heißen|heißt|geheißen|h|zvati se
+helfen|hilft|geholfen|h|pomoći
+kennen|kennt|gekannt|h|poznavati
+klingen|klingt|geklungen|h|zvučati
+kommen|kommt|gekommen|s|doći
+können|kann|gekonnt|h|moći
+kriechen|kriecht|gekrochen|s|puzati
+laden|lädt|geladen|h|utovariti
+lassen|lässt|gelassen|h|pustiti
+laufen|läuft|gelaufen|s|trčati
+leiden|leidet|gelitten|h|patiti
+leihen|leiht|geliehen|h|pozajmiti
+lesen|liest|gelesen|h|čitati
+liegen|liegt|gelegen|h|ležati
+lügen|lügt|gelogen|h|lagati
+messen|misst|gemessen|h|meriti
+mögen|mag|gemocht|h|voleti
+müssen|muss|gemusst|h|morati
+nehmen|nimmt|genommen|h|uzeti
+nennen|nennt|genannt|h|nazvati
+pfeifen|pfeift|gepfiffen|h|zviždati
+raten|rät|geraten|h|savetovati
+reiben|reibt|gerieben|h|trljati
+reißen|reißt|gerissen|h|cepati
+reiten|reitet|geritten|s|jahati
+rennen|rennt|gerannt|s|trčati
+riechen|riecht|gerochen|h|mirisati
+ringen|ringt|gerungen|h|rvati se
+rufen|ruft|gerufen|h|zvati
+schaffen|schafft|geschaffen|h|stvoriti
+scheiden|scheidet|geschieden|h|rastaviti
+scheinen|scheint|geschienen|h|sijati
+schieben|schiebt|geschoben|h|gurati
+schießen|schießt|geschossen|h|pucati
+schlafen|schläft|geschlafen|h|spavati
+schlagen|schlägt|geschlagen|h|udariti
+schleichen|schleicht|geschlichen|s|šunjati se
+schließen|schließt|geschlossen|h|zatvoriti
+schmeißen|schmeißt|geschmissen|h|baciti
+schmelzen|schmilzt|geschmolzen|s|topiti se
+schneiden|schneidet|geschnitten|h|seći
+schreiben|schreibt|geschrieben|h|pisati
+schreien|schreit|geschrien|h|vikati
+schreiten|schreitet|geschritten|s|koračati
+schweigen|schweigt|geschwiegen|h|ćutati
+schwimmen|schwimmt|geschwommen|s|plivati
+schwören|schwört|geschworen|h|zakleti se
+sehen|sieht|gesehen|h|videti
+sein|ist|gewesen|s|biti
+singen|singt|gesungen|h|pevati
+sinken|sinkt|gesunken|s|tonuti
+sitzen|sitzt|gesessen|h|sedeti
+sollen|soll|gesollt|h|trebati
+sprechen|spricht|gesprochen|h|govoriti
+springen|springt|gesprungen|s|skočiti
+stechen|sticht|gestochen|h|ubosti
+stehen|steht|gestanden|h|stajati
+stehlen|stiehlt|gestohlen|h|ukrasti
+steigen|steigt|gestiegen|s|peti se
+sterben|stirbt|gestorben|s|umreti
+stinken|stinkt|gestunken|h|smrdeti
+stoßen|stößt|gestoßen|h|gurnuti
+streichen|streicht|gestrichen|h|premazati
+streiten|streitet|gestritten|h|svađati se
+tragen|trägt|getragen|h|nositi
+treffen|trifft|getroffen|h|sresti
+treiben|treibt|getrieben|h|baviti se
+treten|tritt|getreten|s|kročiti
+trinken|trinkt|getrunken|h|piti
+tun|tut|getan|h|činiti
+unterbrechen|unterbricht|unterbrochen|h|prekinuti
+unterhalten|unterhält|unterhalten|h|zabavljati
+unterscheiden|unterscheidet|unterschieden|h|razlikovati
+übernehmen|übernimmt|übernommen|h|preuzeti
+überweisen|überweist|überwiesen|h|uplatiti
+verbieten|verbietet|verboten|h|zabraniti
+verbinden|verbindet|verbunden|h|povezati
+verbringen|verbringt|verbracht|h|provesti
+vergessen|vergisst|vergessen|h|zaboraviti
+vergleichen|vergleicht|verglichen|h|uporediti
+verlassen|verlässt|verlassen|h|napustiti
+verlieren|verliert|verloren|h|izgubiti
+vermeiden|vermeidet|vermieden|h|izbegavati
+verschieben|verschiebt|verschoben|h|odložiti
+verschwinden|verschwindet|verschwunden|s|nestati
+verstehen|versteht|verstanden|h|razumeti
+verzeihen|verzeiht|verziehen|h|oprostiti
+wachsen|wächst|gewachsen|s|rasti
+waschen|wäscht|gewaschen|h|prati
+weichen|weicht|gewichen|s|ustupiti
+weisen|weist|gewiesen|h|pokazati
+werben|wirbt|geworben|h|reklamirati
+werden|wird|geworden|s|postati
+werfen|wirft|geworfen|h|baciti
+wiegen|wiegt|gewogen|h|meriti težinu
+wissen|weiß|gewusst|h|znati
+wollen|will|gewollt|h|hteti
+ziehen|zieht|gezogen|h|vući
+zwingen|zwingt|gezwungen|h|primorati
+abbiegen|biegt ab|abgebogen|s|skrenuti
+abfahren|fährt ab|abgefahren|s|otputovati
+abhängen|hängt ab|abgehangen|h|zavisiti
+abnehmen|nimmt ab|abgenommen|h|smršati
+abschließen|schließt ab|abgeschlossen|h|zaključati
+anbieten|bietet an|angeboten|h|ponuditi
+anfangen|fängt an|angefangen|h|početi
+ankommen|kommt an|angekommen|s|stići
+annehmen|nimmt an|angenommen|h|prihvatiti
+anrufen|ruft an|angerufen|h|nazvati telefonom
+ansehen|sieht an|angesehen|h|pogledati
+anziehen|zieht an|angezogen|h|obući
+aufgeben|gibt auf|aufgegeben|h|odustati
+auffallen|fällt auf|aufgefallen|s|upasti u oči
+aufstehen|steht auf|aufgestanden|s|ustati
+ausgeben|gibt aus|ausgegeben|h|potrošiti (novac)
+ausgehen|geht aus|ausgegangen|s|izaći (u provod)
+aussehen|sieht aus|ausgesehen|h|izgledati
+aussteigen|steigt aus|ausgestiegen|s|izaći (iz vozila)
+ausziehen|zieht aus|ausgezogen|h|skinuti (odeću)
+beitragen|trägt bei|beigetragen|h|doprineti
+einfallen|fällt ein|eingefallen|s|pasti na pamet
+einladen|lädt ein|eingeladen|h|pozvati
+einschlafen|schläft ein|eingeschlafen|s|zaspati
+einsteigen|steigt ein|eingestiegen|s|ući (u vozilo)
+fernsehen|sieht fern|ferngesehen|h|gledati televiziju
+feststehen|steht fest|festgestanden|h|biti izvesno
+mitbringen|bringt mit|mitgebracht|h|poneti sa sobom
+mitnehmen|nimmt mit|mitgenommen|h|poneti
+nachdenken|denkt nach|nachgedacht|h|razmišljati
+nachschlagen|schlägt nach|nachgeschlagen|h|potražiti (u rečniku)
+stattfinden|findet statt|stattgefunden|h|održati se
+teilnehmen|nimmt teil|teilgenommen|h|učestvovati
+umsteigen|steigt um|umgestiegen|s|presesti
+umziehen|zieht um|umgezogen|s|preseliti se
+vorkommen|kommt vor|vorgekommen|s|pojaviti se
+vorlesen|liest vor|vorgelesen|h|čitati naglas
+vorschlagen|schlägt vor|vorgeschlagen|h|predložiti
+vorziehen|zieht vor|vorgezogen|h|dati prednost
+wiedersehen|sieht wieder|wiedergesehen|h|ponovo videti
+zunehmen|nimmt zu|zugenommen|h|udebljati se`;
+const V=RAW.split("\n").map(l=>{const[i,p,k,a,s]=l.split("|");return{i,p,k,a,s,txt:`${i}: ${p} – ${k}`}});
+const $=s=>document.querySelector(s),app=$("#app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let count=20,S;
+function home(){
+ app.innerHTML=`<h1>Nepravilni glagoli</h1><p class="sub">Ukupno ${V.length} glagola. Vidiš reč na srpskom i biraš nemački glagol sa oblikom u prezentu (er/sie/es) i Partizipom II.</p>
+ <h2>Broj pitanja</h2><div class="card row">${[10,20,50,0].map(n=>`<button data-n="${n}" style="${count===n?"border-color:var(--acc);font-weight:bold":""}">${n||"Svi"}</button>`).join("")}</div>
+ <button class="go" id="st">Počni kviz</button><button class="go plain" id="tb">Pregled svih glagola</button>`;
+ app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{count=+b.dataset.n;home()});
+ $("#st").onclick=()=>{let q=shuf(V);if(count)q=q.slice(0,count);begin(q)};
+ $("#tb").onclick=table}
+function table(){
+ app.innerHTML=`<h1>Svi glagoli</h1><div class="card wrap"><table><tr><th>Infinitiv</th><th>Präsens</th><th>Partizip II</th><th>Srpski</th></tr>${V.map(v=>`<tr><td><b>${v.i}</b></td><td>${v.p}</td><td>${v.a==="s"?"ist":"hat"} ${v.k}</td><td>${v.s}</td></tr>`).join("")}</table></div><button class="go plain" id="bk">Nazad</button>`;
+ $("#bk").onclick=home}
+function begin(q){S={q,i:0,ok:0,wrong:[],done:false};ask()}
+function ask(){
+ if(S.i>=S.q.length)return result();
+ const w=S.q[S.i],p=Math.round(S.i/S.q.length*100);
+ const sameAux=shuf(V.filter(x=>x.i!==w.i&&x.a===w.a));
+ const all=shuf([w,...sameAux.slice(0,3)]);
+ app.innerHTML=`<div class="meta"><span>Pitanje ${S.i+1} od ${S.q.length}</span><span>Tačno: ${S.ok}</span></div><div class="bar"><i style="width:${p}%"></i></div>
+ <div class="card"><div class="q">${w.s}</div><div class="hint">Kako se kaže na nemačkom? (infinitiv: er/sie/es Präsens – Partizip II)</div>
+ <div class="ans">${all.map(o=>`<button data-i="${o.i}">${o.txt}</button>`).join("")}</div><div id="fb" aria-live="polite"></div></div>`;
+ S.done=false;
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>answer(b))}
+function answer(b){
+ if(S.done)return;S.done=true;const w=S.q[S.i],good=b.dataset.i===w.i;
+ good?S.ok++:S.wrong.push(w);
+ app.querySelectorAll("[data-i]").forEach(x=>{x.disabled=true;if(x.dataset.i===w.i)x.classList.add("ok");else if(x===b)x.classList.add("bad")});
+ $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}">${good?"Tačno!":"Nije tačno."} <b>${w.i}</b> – ${w.p} – ${w.a==="s"?"ist":"hat"} ${w.k}</div><button class="go" id="nx">${S.i+1>=S.q.length?"Rezultat":"Dalje"}</button>`;
+ $("#nx").focus();$("#nx").onclick=()=>{S.i++;ask()}}
+function result(){
+ const n=S.q.length,pc=Math.round(S.ok/n*100);
+ app.innerHTML=`<h1>Rezultat</h1><div class="card"><div class="score">${S.ok} / ${n}</div><p class="sub">${pc}% tačnih odgovora.</p></div>
+ ${S.wrong.length?`<h2>Za ponavljanje (${S.wrong.length})</h2><div class="card wrap"><table>${S.wrong.map(w=>`<tr><td><b>${w.i}</b></td><td>${w.p}</td><td>${w.a==="s"?"ist":"hat"} ${w.k}</td><td>${w.s}</td></tr>`).join("")}</table></div><button class="go" id="rw">Vežbaj samo greške</button>`:""}
+ <button class="go plain" id="hm">Nazad na početak</button>`;
+ const r=$("#rw");if(r)r.onclick=()=>begin(shuf(S.wrong));$("#hm").onclick=home}
+home();
+</script>
+</body>
+</html>

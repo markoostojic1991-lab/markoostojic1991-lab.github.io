@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Nemački kviz – Marko</title>
+<meta name="claude:search" content="Kviz za učenje nemačkog jezika (nivo B1) sa izborom lekcije. Pitanja su prevod reči sa nemačkog na srpski i obrnuto, kucanje nemačke reči i vežba članova der/die/das. Prikazuje rezultat i omogućava ponavljanje grešaka. Slično aplikacijama sa karticama za rečnik.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#5d6677;--line:#d9d5ca;--acc:#b3202a;--ok:#1f7a45;--okbg:#e3f3e9;--bad:#b3202a;--badbg:#fbe6e6;--gold:#c98a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181f;--card:#1e222c;--ink:#eceef3;--mut:#9aa3b5;--line:#343a49;--acc:#ef6a72;--ok:#6fd49b;--okbg:#17352a;--bad:#ff8c92;--badbg:#3b2024;--gold:#e8b53a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181f;--card:#1e222c;--ink:#eceef3;--mut:#9aa3b5;--line:#343a49;--acc:#ef6a72;--ok:#6fd49b;--okbg:#17352a;--bad:#ff8c92;--badbg:#3b2024;--gold:#e8b53a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.7rem;margin:.2em 0 .1em;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:1.4em 0 .5em}
+.sub{color:var(--mut);margin:0 0 1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;cursor:pointer}
+label.opt small{display:block;color:var(--mut)}
+input[type=checkbox],input[type=radio]{margin-top:6px;accent-color:var(--acc)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--acc);color:#fff;border-color:var(--acc);width:100%;margin-top:18px;font-weight:bold}
+:root:not([data-theme="light"]) .go{color:#15181f}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.q{font-size:1.6rem;margin:.6em 0 .2em;font-weight:bold;word-break:break-word}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.ans{display:grid;gap:10px}
+.ans button{text-align:left}
+.ans button.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ans button.bad,.fb.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{border:1px solid;border-radius:10px;padding:12px;margin-top:14px}
+input[type=text]{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.uml{display:flex;gap:8px;margin:10px 0}
+.uml button{padding:8px 14px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.wrap{overflow-x:auto}
+.score{font-size:2.6rem;font-weight:bold;margin:.1em 0}
+.row{display:flex;gap:10px}.row button{flex:1}
+.link{background:none;border:none;color:var(--mut);padding:8px 0;text-decoration:underline}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Format: "nemački|srpski" (kosa crta / u srpskom = više prihvatljivih prevoda)
+const LESSONS=[
+{id:"164",title:"164. čas",sub:"Beleške od 03.12.2026. (Kursbuch S. 69, 6)",words:[
+"das Fahrrad|bicikl","die Fahrräder|bicikle","der Sitz|sedište","buchen|bukirati","ausleihen|iznajmiti","sich bewegen|kretati se","umsteigen|presesti","sich drehen|okretati se","vorbei|prošlo / gotovo","erkennen|prepoznati","sich lohnen|isplatiti se","fördern|unaprediti","die Umwelt|okolina","entscheidend|odlučujuće / značajno","beitragen|doprineti","gerade|upravo","das Ergebnis|rezultat","veröffentlichen|objaviti","schaffen|stvoriti","zum Beispiel|na primer","statt|umesto","die Voraussetzung|pretpostavka","der Ausbau|izgradnja","breit|širok","einrichten|urediti","rein|čist","umwandeln|preobraziti","die Vorfahrt|prednost","die Überführung|nadvožnjak","die Unterführung|podvožnjak","umgehen|zaobići","verbessern|poboljšati","durchführen|sprovesti","der Ersatz|zamena","der Teil|deo","der Dienst|služba / smena","rasch|brzo","entfernen|ukloniti / udaljiti","spüren|osetiti","verzichten|odreći se","verbinden|povezati / spojiti","ohne zu|bez da","statt zu|umesto da","sich entspannen|opustiti se","einnehmen|zauzeti","die Zukunft|budućnost","leugnen|poreći","klug|pametan","die Wahl|izbor"]},
+{id:"s95",title:"Kursbuch S. 95",sub:"Klima und Umwelt, Fahrrad und Verkehr, Weitere wichtige Wörter",words:[
+"der Anbieter|ponuđač","die Energie|energija","das Gesetz|zakon","der Konsum|potrošnja","die Mobilität|mobilnost","mobil|mobilan","die Reinigung|čišćenje","die Station|stanica","der Stecker|utikač","die Steckdose|utičnica","die Umweltverschmutzung|zagađenje životne sredine","konsumieren|konzumirati","schützen|zaštititi","verbrauchen|potrošiti","verschlechtern|pogoršati","nützlich|koristan","das Nützliche|korisno","die Bremse|kočnica","bremsen|kočiti","der Druck|pritisak","die Eisenbahn|železnica","das Eisen|gvožđe","das Ersatzteil|rezervni deo","die Klingel|zvono","die Kreuzung|raskrsnica","die Badewanne|kada","das Forum|forum","der Standpunkt|stav","abhängen von|zavisiti od","sich bemühen|truditi se","feststehen|biti izvesno","feststellen|utvrditi","vorziehen|dati prednost","zustimmen|složiti se","die Breite|širina","gleich|jednak","nötig|potreban","meinetwegen|što se mene tiče","nebenbei|usput / uzgred","offenbar|očigledno"]}
+];
+const MODES=[["de-sr","Nemački → srpski","Biraš tačan prevod"],["sr-de","Srpski → nemački","Biraš tačnu nemačku reč"],["type","Srpski → nemački, kucanje","Sam upisuješ nemačku reč"],["art","Član (der/die/das)","Samo imenice"]];
+const $=s=>document.querySelector(s), app=$("#app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const parse=s=>{const[d,r]=s.split("|");const m=d.match(/^(der|die|das) (.+)$/);return{de:d,sr:r,art:m?m[1]:null,bare:m?m[2]:d}};
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g," ").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+let sel=new Set(["164"]),mode="de-sr",count=20,S;
+
+function home(){
+ app.innerHTML=`<h1>Nemački kviz</h1><p class="sub">Izaberi lekciju, vrstu pitanja i kreni.</p>
+ <h2>Lekcije</h2><div class="card">${LESSONS.map(l=>`<label class="opt"><input type="checkbox" data-l="${l.id}" ${sel.has(l.id)?"checked":""}><span>${l.title} <small>${l.sub} · ${l.words.length} reči</small></span></label>`).join("")}</div>
+ <h2>Vrsta pitanja</h2><div class="card">${MODES.map(m=>`<label class="opt"><input type="radio" name="m" value="${m[0]}" ${mode===m[0]?"checked":""}><span>${m[1]}<small>${m[2]}</small></span></label>`).join("")}</div>
+ <h2>Broj pitanja</h2><div class="card row">${[10,20,0].map(n=>`<button data-n="${n}" aria-pressed="${count===n}" style="${count===n?"border-color:var(--acc);font-weight:bold":""}">${n||"Sve"}</button>`).join("")}</div>
+ <button class="go" id="start">Počni kviz</button><p class="sub" id="err" role="alert"></p>`;
+ app.querySelectorAll("[data-l]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.l):sel.delete(c.dataset.l)});
+ app.querySelectorAll("[name=m]").forEach(r=>r.onchange=()=>mode=r.value);
+ app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{count=+b.dataset.n;home()});
+ $("#start").onclick=()=>{
+  let pool=LESSONS.filter(l=>sel.has(l.id)).flatMap(l=>l.words).map(parse);
+  if(!pool.length){$("#err").textContent="Izaberi bar jednu lekciju.";return}
+  let items=mode==="art"?pool.filter(w=>w.art):pool;
+  if(!items.length){$("#err").textContent="U izabranim lekcijama nema imenica za vežbu članova.";return}
+  items=shuf(items);if(count)items=items.slice(0,count);
+  begin(items,pool)};
+}
+function begin(items,pool){S={q:items,pool,i:0,ok:0,wrong:[],done:false};ask()}
+function ask(){
+ if(S.i>=S.q.length)return result();
+ const w=S.q[S.i],p=Math.round(S.i/S.q.length*100);
+ let head=`<div class="meta"><span>Pitanje ${S.i+1} od ${S.q.length}</span><span>Tačno: ${S.ok}</span></div><div class="bar"><i style="width:${p}%"></i></div>`;
+ let body="";
+ if(mode==="de-sr")body=`<div class="q">${w.de}</div><div class="hint">Šta znači?</div>${opts(w,"sr")}`;
+ else if(mode==="sr-de")body=`<div class="q">${w.sr}</div><div class="hint">Kako se kaže na nemačkom?</div>${opts(w,"de")}`;
+ else if(mode==="art")body=`<div class="q">${w.bare}</div><div class="hint">Koji je član? (${w.sr})</div><div class="ans">${["der","die","das"].map(a=>`<button data-a="${a}">${a}</button>`).join("")}</div>`;
+ else body=`<div class="q">${w.sr}</div><div class="hint">Upiši nemačku reč (sa članom, ako je imenica).</div><input type="text" id="t" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="uml">${["ä","ö","ü","ß"].map(c=>`<button data-c="${c}" aria-label="Ubaci ${c}">${c}</button>`).join("")}</div><button class="go" id="chk" style="margin-top:4px">Proveri</button>`;
+ app.innerHTML=head+`<div class="card">${body}<div id="fb" aria-live="polite"></div></div>`;
+ if(mode==="type"){const t=$("#t");t.focus();t.onkeydown=e=>{if(e.key==="Enter"&&!S.done)check(t.value)};
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{t.value+=b.dataset.c;t.focus()});$("#chk").onclick=()=>check(t.value)}
+ else app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>answer(b.dataset.a,b.dataset.a===w.art,b));
+ S.done=false;
+}
+function opts(w,k){
+ const others=shuf(S.pool.filter(x=>x[k]!==w[k])).slice(0,3);
+ const all=shuf([w,...others]);
+ setTimeout(()=>app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>answer(b.dataset.a,b.dataset.a===w[k],b)),0);
+ return `<div class="ans">${all.map(o=>`<button data-a="${o[k].replace(/"/g,"&quot;")}">${o[k]}</button>`).join("")}</div>`;
+}
+function check(v){
+ const w=S.q[S.i],n=norm(v);if(!n)return;
+ const good=n===norm(w.de)||n===norm(w.bare);
+ answer(v,good,null)}
+function answer(v,good,btn){
+ if(S.done)return;S.done=true;const w=S.q[S.i];
+ if(good)S.ok++;else S.wrong.push(w);
+ app.querySelectorAll("[data-a]").forEach(b=>{b.disabled=true;const t=b.dataset.a;
+  if(good&&b===btn)b.classList.add("ok");
+  if(!good&&b===btn)b.classList.add("bad");
+  const corr=mode==="de-sr"?w.sr:mode==="art"?w.art:w.de;if(t===corr)b.classList.add("ok")});
+ const t=$("#t");if(t)t.disabled=true;const c=$("#chk");if(c)c.remove();
+ $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}">${good?"Tačno!":"Nije tačno."} <b>${w.de}</b> = ${w.sr}</div><button class="go" id="nx">${S.i+1>=S.q.length?"Rezultat":"Dalje"}</button>`;
+ $("#nx").focus();$("#nx").onclick=()=>{S.i++;ask()}}
+function result(){
+ const n=S.q.length,pc=Math.round(S.ok/n*100);
+ app.innerHTML=`<h1>Rezultat</h1><div class="card"><div class="score">${S.ok} / ${n}</div><p class="sub">${pc}% tačnih odgovora. ${pc>=90?"Odlično!":pc>=70?"Dobro ide, ponovi greške.":"Ponovi ovu lekciju još jednom."}</p></div>
+ ${S.wrong.length?`<h2>Za ponavljanje (${S.wrong.length})</h2><div class="card wrap"><table>${S.wrong.map(w=>`<tr><td><b>${w.de}</b></td><td>${w.sr}</td></tr>`).join("")}</table></div><button class="go" id="rw">Vežbaj samo greške</button>`:""}
+ <button class="go" id="again" style="background:var(--card);color:var(--ink);border-color:var(--line)">Nazad na izbor lekcije</button>`;
+ const rw=$("#rw");if(rw)rw.onclick=()=>begin(shuf(S.wrong),S.pool);
+ $("#again").onclick=home}
+home();
+</script>
+</body>
+</html>
