@@ -2,7 +2,7 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8">
-<title>Nemački kviz – 167. čas</title>
+<title>Nemački kviz – 168. čas</title>
 <meta name="claude:search" content="Kviz za učenje nemačkog jezika (nivo B1) sa izborom lekcije. Pitanja su prevod reči sa nemačkog na srpski i obrnuto, kucanje nemačke reči i vežba članova der/die/das. Prikazuje rezultat i omogućava ponavljanje grešaka. Slično aplikacijama sa karticama za rečnik.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -52,7 +52,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 <script>
 // Format: "nemački|srpski" (kosa crta / u srpskom = više prihvatljivih prevoda)
 const LESSONS=[
-{id:"167",title:"167. čas",sub:"Reči iz sveske i als ob + Konjunktiv II",words:[
+{id:"168",title:"168. čas",sub:"Reči iz sveske i als ob + Konjunktiv II",words:[
 "der Begriff|pojam","die Gesellschaft|društvo","der Moderator|voditelj","die Moderatorin|voditeljka","nötig|neophodno / potrebno","wachsen|rasti","die Lösung|rešenje","betreuen|zbrinuti / brinuti o","gestalten|oblikovati / uobličiti","unabhängig|nezavisan","befürworten|podržati (zalagati se za)","bevorzugen|preferirati","die Zukunft|budućnost","die Gegenwart|sadašnjost","die Vergangenheit|prošlost","entfernt|udaljen","die Entfernung|udaljenost","unheimlich|neverovatno / jezivo","verändern|promeniti","das Zeichen|znak","zunehmen|povećavati se (rasti)","zunehmend|rastući","als ob|kao da (+ Konjunktiv II)"]}
 ];
 const G=(q,o,a,e)=>({de:q,sr:a,art:a,o,e});
@@ -70,10 +70,10 @@ const $=s=>document.querySelector(s), app=$("#app");
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const parse=s=>{const[d,r]=s.split("|");const m=d.match(/^(der|die|das) (.+)$/);return{de:d,sr:r,art:m?m[1]:null,bare:m?m[2]:d}};
 const norm=s=>s.toLowerCase().trim().replace(/\s+/g," ").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
-let sel=new Set(["167"]),mode="de-sr",count=20,S;
+let sel=new Set(["168"]),mode="de-sr",count=20,S;
 
 function home(){
- app.innerHTML=`<h1>Nemački kviz: 167. čas</h1><p class="sub">Izaberi lekciju, vrstu pitanja i kreni.</p>
+ app.innerHTML=`<h1>Nemački kviz: 168. čas</h1><p class="sub">Izaberi lekciju, vrstu pitanja i kreni.</p>
  <h2>Lekcije</h2><div class="card">${LESSONS.map(l=>`<label class="opt"><input type="checkbox" data-l="${l.id}" ${sel.has(l.id)?"checked":""}><span>${l.title} <small>${l.sub} · ${l.words.length} reči</small></span></label>`).join("")}</div>
  <h2>Vrsta pitanja</h2><div class="card">${MODES.map(m=>`<label class="opt"><input type="radio" name="m" value="${m[0]}" ${mode===m[0]?"checked":""}><span>${m[1]}<small>${m[2]}</small></span></label>`).join("")}</div>
  <h2>Broj pitanja</h2><div class="card row">${[10,20,0].map(n=>`<button data-n="${n}" aria-pressed="${count===n}" style="${count===n?"border-color:var(--acc);font-weight:bold":""}">${n||"Sve"}</button>`).join("")}</div>
