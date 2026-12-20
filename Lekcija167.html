@@ -2,7 +2,7 @@
 <html lang="sr">
 <head>
 <meta charset="utf-8">
-<title>Nemački kviz – 166. čas, nastavak</title>
+<title>Nemački kviz – 167. čas, nastavak</title>
 <meta name="claude:search" content="Kviz za učenje nemačkog jezika (nivo B1) sa izborom lekcije. Pitanja su prevod reči sa nemačkog na srpski i obrnuto, kucanje nemačke reči i vežba članova der/die/das. Prikazuje rezultat i omogućava ponavljanje grešaka. Slično aplikacijama sa karticama za rečnik.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -52,7 +52,7 @@ td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 <script>
 // Format: "nemački|srpski" (kosa crta / u srpskom = više prihvatljivih prevoda)
 const LESSONS=[
-{id:"166b",title:"166. čas, nastavak",sub:"Reči iz sveske i während + Genitiv",words:[
+{id:"167",title:"167. čas, nastavak",sub:"Reči iz sveske i während + Genitiv",words:[
 "setzen|postaviti","sich entscheiden|odlučiti","eine Entscheidung treffen|doneti odluku","die Einzelheit|pojedinost","festlegen|utvrditi","allmählich|postepeno","gegenseitig|uzajamno","unterstützen|podržavati","füreinander|jedan za drugoga","die Verantwortung|odgovornost","übernehmen|preuzeti","die Not|nevolja","sogenannt|takozvani","gemeinsam|zajedno","der Schuppen|šupa","die Pflaume|šljiva","die Ernte|žetva","das Blatt|list","rechen|grabuljati","reif|zreo","anzünden|zapaliti","das Gebäude|zgrada","der Betrieb|preduzeće","die Nachfrage|potražnja","während|tokom (+ Genitiv)","die Vielfalt|raznovrsnost","die Gemeinschaft|zajednica","insgesamt|ukupno","wecken|probuditi","anfangen|početi","das Hindernis|prepreka","überwinden|prevazići","das Ergebnis|rezultat","zufrieden|zadovoljan","die Reihe|red / redosled","sich zusammenschließen|udružiti se","bauen|graditi","die Suche|potraga","verwirklichen|ostvariti","bereit|spreman","teilen|deliti","miteinander|jedan sa drugim","das Gut|dobro / imanje","der Brunnen|bunar","die Erwachsenen|odrasli","anfangs|na početku","die Grenze|granica"]}
 ];
 const G=(q,o,a,e)=>({de:q,sr:a,art:a,o,e});
@@ -69,7 +69,7 @@ const $=s=>document.querySelector(s), app=$("#app");
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const parse=s=>{const[d,r]=s.split("|");const m=d.match(/^(der|die|das) (.+)$/);return{de:d,sr:r,art:m?m[1]:null,bare:m?m[2]:d}};
 const norm=s=>s.toLowerCase().trim().replace(/\s+/g," ").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
-let sel=new Set(["166b"]),mode="de-sr",count=20,S;
+let sel=new Set(["167"]),mode="de-sr",count=20,S;
 
 function home(){
  app.innerHTML=`<h1>Nemački kviz: 166. čas, nastavak</h1><p class="sub">Izaberi lekciju, vrstu pitanja i kreni.</p>
