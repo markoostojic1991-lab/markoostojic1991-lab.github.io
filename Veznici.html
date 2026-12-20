@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veznici (Subjunktoren) – kviz</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#5d6677;--line:#d9d5ca;--acc:#b3202a;--ok:#1f7a45;--okbg:#e3f3e9;--bad:#b3202a;--badbg:#fbe6e6;--gold:#c98a00;--onacc:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#15181f;--card:#1e222c;--ink:#eceef3;--mut:#9aa3b5;--line:#343a49;--acc:#ef6a72;--ok:#6fd49b;--okbg:#17352a;--bad:#ff8c92;--badbg:#3b2024;--gold:#e8b53a;--onacc:#15181f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:620px;margin:0 auto;padding:10px 16px 40px}
+.top{max-width:620px;margin:0 auto;padding:14px 16px 0}.top a{color:var(--mut);text-decoration:none;font-size:.95rem}
+h1{font-size:1.7rem;margin:.2em 0 .1em}h2{font-size:1.05rem;margin:1.4em 0 .5em}
+.sub{color:var(--mut);margin:0 0 1rem}small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer}label.opt small{display:block}
+input[type=radio]{margin-top:6px;accent-color:var(--acc)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--acc);color:var(--onacc);border-color:var(--acc);width:100%;margin-top:16px;font-weight:bold}
+.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.chips button{padding:8px 6px;font-size:.9rem;text-align:center;line-height:1.25}.chips small{display:block;color:inherit;opacity:.8}
+.chips button[aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.tools button{padding:6px 12px;font-size:.9rem}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--acc)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.q{font-size:1.3rem;margin:.5em 0 .2em;font-weight:bold;word-break:break-word}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.ans{display:grid;gap:10px}.ans button{text-align:left}
+.ans button.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ans button.bad,.fb.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{border:1px solid;border-radius:10px;padding:12px;margin-top:14px}.fb small{color:inherit;opacity:.85}
+input[type=text]{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.uml{display:flex;gap:8px;margin:10px 0}.uml button{padding:8px 14px}
+.row{display:flex;gap:10px}.row button{flex:1}
+.score{font-size:2.6rem;font-weight:bold;margin:.1em 0}
+.w{padding:8px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← Početna</a></div>
+<main id="app"></main>
+<script>
+const C=[];
+const add=(sr,de,alt,txt)=>C.push({sr,de,alt:[de,...alt],s:txt.trim().split("\n")});
+add("da","dass",[],`Ich glaube, {dass} er heute kommt.
+Sie sagt, {dass} sie müde ist.
+Ich weiß, {dass} du Hunger hast.
+Er hofft, {dass} das Wetter schön wird.
+Es ist gut, {dass} du hier bist.
+Wir denken, {dass} der Kurs interessant ist.
+Mein Bruder meint, {dass} das Essen teuer ist.
+Ich finde, {dass} Deutsch nicht leicht ist.
+Sie freut sich, {dass} ihre Freunde kommen.
+Der Lehrer sagt, {dass} wir viel üben müssen.`);
+add("da li","ob",[],`Ich weiß nicht, {ob} er heute kommt.
+Sie fragt, {ob} du Zeit hast.
+Weißt du, {ob} der Laden noch offen ist?
+Ich frage mich, {ob} es morgen regnet.
+Er möchte wissen, {ob} das Essen schmeckt.
+Kannst du mir sagen, {ob} der Zug pünktlich ist?
+Wir wissen nicht, {ob} das Café geöffnet ist.
+Sie fragt mich, {ob} ich Kaffee trinke.
+Ich weiß nicht, {ob} ich das schaffe.
+Der Kunde fragt, {ob} das Hemd billiger ist.`);
+add("jer","weil",[],`Ich bleibe zu Hause, {weil} ich krank bin.
+Er lernt Deutsch, {weil} er in Wien arbeiten möchte.
+Sie ist müde, {weil} sie wenig geschlafen hat.
+Ich nehme den Bus, {weil} mein Auto kaputt ist.
+Wir gehen nicht raus, {weil} es regnet.
+Er isst viel, {weil} er Hunger hat.
+Ich kaufe das Brot, {weil} es frisch ist.
+Sie lacht, {weil} der Film lustig ist.
+Der Junge weint, {weil} er sein Spielzeug verloren hat.
+Ich nehme eine Jacke mit, {weil} es kalt ist.`);
+add("pošto","da",[],`{Da} ich krank bin, bleibe ich heute zu Hause.
+{Da} es regnet, nehmen wir einen Schirm mit.
+{Da} er kein Geld hat, kauft er nichts.
+{Da} der Bus nicht kommt, gehen wir zu Fuß.
+{Da} sie müde ist, geht sie früh ins Bett.
+{Da} wir Hunger haben, essen wir jetzt.
+{Da} das Wetter schlecht ist, bleiben wir drinnen.
+{Da} ich kein Auto habe, fahre ich mit dem Zug.
+{Da} er viel arbeitet, hat er wenig Zeit.
+{Da} es spät ist, müssen wir gehen.`);
+add("iako","obwohl",[],`Er geht zur Arbeit, {obwohl} er krank ist.
+{Obwohl} es regnet, gehen wir spazieren.
+Sie kauft das Kleid, {obwohl} es teuer ist.
+Ich esse Schokolade, {obwohl} ich eine Diät mache.
+{Obwohl} er müde ist, lernt er weiter.
+Wir fahren in den Urlaub, {obwohl} wir wenig Geld haben.
+Sie lacht, {obwohl} sie traurig ist.
+Er fährt Rad, {obwohl} es sehr kalt ist.
+Ich bleibe im Büro, {obwohl} es schon spät ist.
+Das Kind spielt draußen, {obwohl} es dunkel wird.`);
+add("iako (čak i ako)","auch wenn",[],`Ich komme, {auch wenn} es regnet.
+Wir gehen spazieren, {auch wenn} es kalt ist.
+{Auch wenn} du müde bist, musst du lernen.
+Ich rufe dich an, {auch wenn} es spät ist.
+Er hilft dir, {auch wenn} er keine Zeit hat.
+Wir spielen draußen, {auch wenn} es windig ist.
+Sie bleibt bei dir, {auch wenn} du krank bist.
+{Auch wenn} das Essen teuer ist, kaufe ich es.
+Ich gehe zum Training, {auch wenn} ich keine Lust habe.
+Er fährt mit dem Rad, {auch wenn} es schneit.`);
+add("tako što","indem",[],`Man lernt Deutsch, {indem} man viel liest.
+Er spart Geld, {indem} er zu Fuß geht.
+Sie hilft mir, {indem} sie meine Tasche trägt.
+Ich lerne Wörter, {indem} ich Karten schreibe.
+Wir sparen Energie, {indem} wir das Licht ausmachen.
+Er bleibt fit, {indem} er jeden Tag läuft.
+Sie macht mir eine Freude, {indem} sie mich besucht.
+Man schützt die Umwelt, {indem} man weniger Auto fährt.
+Ich verbessere mein Deutsch, {indem} ich viel spreche.
+Er löst das Problem, {indem} er seinen Chef fragt.`);
+add("da bi","damit",[],`Ich lerne Deutsch, {damit} ich in Österreich arbeiten kann.
+Sie spart Geld, {damit} sie ein Auto kaufen kann.
+Er erklärt es langsam, {damit} wir es verstehen.
+Ich schreibe es auf, {damit} ich es nicht vergesse.
+Wir fahren früh los, {damit} wir pünktlich ankommen.
+Sie ruft laut, {damit} er sie hört.
+Ich bringe dir Medizin, {damit} du schnell gesund wirst.
+Er arbeitet viel, {damit} seine Familie gut leben kann.
+Ich mache das Fenster auf, {damit} frische Luft kommt.
+Der Lehrer wiederholt es, {damit} alle es verstehen.`);
+add("tako da","so dass",["sodass"],`Es regnet stark, {so dass} wir zu Hause bleiben.
+Er spricht leise, {so dass} niemand ihn versteht.
+Sie arbeitet viel, {so dass} sie keine Zeit hat.
+Der Zug hatte Verspätung, {so dass} ich zu spät kam.
+Ich war krank, {so dass} ich nicht kommen konnte.
+Das Essen war scharf, {so dass} ich viel Wasser trank.
+Er hat gut gelernt, {so dass} er die Prüfung bestanden hat.
+Es war sehr laut, {so dass} ich nicht schlafen konnte.
+Sie hat das Handy verloren, {so dass} sie niemanden anrufen kann.
+Es ist kalt, {so dass} wir die Heizung anmachen.`);
+add("a da ne","ohne dass",[],`Er geht weg, {ohne dass} jemand es merkt.
+Sie verlässt das Haus, {ohne dass} ihr Mann es sieht.
+Der Chef geht vorbei, {ohne dass} er uns grüßt.
+Er hilft mir, {ohne dass} ich ihn bitte.
+Das Kind geht raus, {ohne dass} die Mutter es weiß.
+Sie bezahlt, {ohne dass} der Kellner etwas sagt.
+Er nimmt das Buch, {ohne dass} ich es erlaube.
+Wir gehen ins Kino, {ohne dass} die Kinder es merken.
+Sie hat gelacht, {ohne dass} ich etwas gesagt habe.
+Er kommt ins Zimmer, {ohne dass} wir ihn hören.`);
+add("umesto da","(an)statt dass",["anstatt dass","statt dass"],`Er schläft, {anstatt dass} er lernt.
+{Anstatt dass} du fernsiehst, könntest du lernen.
+Sie geht ins Kino, {anstatt dass} sie zu Hause hilft.
+Er spielt, {anstatt dass} er seine Hausaufgaben macht.
+Ich esse Pizza, {anstatt dass} ich Salat esse.
+Marko fährt nach Zagreb, {anstatt dass} er Deutsch lernt.
+{Anstatt dass} wir arbeiten, sitzen wir im Café.
+Sie ruft ihre Freundin an, {anstatt dass} sie schläft.
+Er nimmt das Auto, {anstatt dass} er mit dem Rad fährt.
+Das Kind spielt, {anstatt dass} es isst.`);
+add("kad god","wenn immer",["immer wenn"],`{Wenn immer} ich Zeit habe, gehe ich schwimmen.
+Er hilft mir, {wenn immer} ich ihn brauche.
+{Wenn immer} es regnet, bleibt sie zu Hause.
+Ich trinke Kaffee, {wenn immer} ich müde bin.
+Wir treffen uns, {wenn immer} wir Zeit haben.
+{Wenn immer} er kommt, bringt er Blumen mit.
+Sie ruft an, {wenn immer} sie Hilfe braucht.
+Ich lese ein Buch, {wenn immer} ich im Zug sitze.
+{Wenn immer} das Wetter schön ist, gehen wir wandern.
+Er lacht, {wenn immer} er mich sieht.`);
+add("kad (jednom u prošlosti)","als",[],`{Als} ich Kind war, wohnte ich in Wien.
+Er hat gelacht, {als} er das gehört hat.
+{Als} sie gestern nach Hause kam, war es dunkel.
+Ich war müde, {als} ich ankam.
+{Als} wir im Urlaub waren, hat es nur geregnet.
+Er hat mich angerufen, {als} ich im Bus saß.
+{Als} der Film zu Ende war, gingen wir heim.
+Sie war glücklich, {als} sie die Nachricht las.
+{Als} ich ihn sah, habe ich ihn sofort erkannt.
+Es hat geklingelt, {als} ich unter der Dusche war.`);
+add("nakon što","nachdem",[],`{Nachdem} ich gegessen hatte, ging ich spazieren.
+Er schläft, {nachdem} er viel gearbeitet hat.
+Sie ruft an, {nachdem} sie angekommen ist.
+{Nachdem} wir den Film gesehen hatten, gingen wir heim.
+Ich putze die Zähne, {nachdem} ich gefrühstückt habe.
+{Nachdem} er die Prüfung bestanden hatte, feierte er.
+Wir gehen schwimmen, {nachdem} wir die Hausaufgaben gemacht haben.
+{Nachdem} die Kinder gegessen hatten, spielten sie.
+Sie fuhr nach Hause, {nachdem} sie eingekauft hatte.
+Er trank Wasser, {nachdem} er gelaufen war.`);
+add("od kad","seitdem",[],`{Seitdem} ich in Wien wohne, spreche ich mehr Deutsch.
+Ich bin glücklich, {seitdem} ich diese Arbeit habe.
+{Seitdem} er Sport macht, fühlt er sich besser.
+Sie ist krank, {seitdem} sie im Regen war.
+Wir wohnen hier, {seitdem} wir geheiratet haben.
+{Seitdem} sie Deutsch lernt, liest sie viele Bücher.
+Er raucht nicht mehr, {seitdem} er im Krankenhaus war.
+Ich schlafe gut, {seitdem} ich ein neues Bett habe.
+{Seitdem} es Winter ist, bleibe ich oft zu Hause.
+Sie arbeitet viel, {seitdem} sie Chefin ist.`);
+add("dokle god","solange",[],`Du kannst hier bleiben, {solange} du willst.
+{Solange} ich Zeit habe, helfe ich dir.
+Ich bleibe zu Hause, {solange} es regnet.
+{Solange} er krank ist, darf er nicht arbeiten.
+Wir bleiben im Café, {solange} es draußen kalt ist.
+Du darfst fernsehen, {solange} du deine Aufgaben gemacht hast.
+{Solange} ich lebe, werde ich dir helfen.
+Sie wartet, {solange} es nötig ist.
+Ich esse Eis, {solange} es heiß ist.
+{Solange} die Sonne scheint, sitzen wir im Garten.`);
+add("pre nego što","bevor",[],`{Bevor} ich schlafe, lese ich ein Buch.
+Wasch dir die Hände, {bevor} du isst.
+Ich rufe dich an, {bevor} ich losfahre.
+{Bevor} wir gehen, machen wir das Licht aus.
+Er trinkt Kaffee, {bevor} er zur Arbeit geht.
+Sie packt den Koffer, {bevor} sie abreist.
+{Bevor} du fährst, tanke das Auto.
+Ich dusche, {bevor} ich ins Bett gehe.
+Lies den Text, {bevor} du die Aufgaben machst.
+{Bevor} der Film beginnt, kaufen wir Popcorn.`);
+add("dok ne","bis",[],`Ich warte hier, {bis} du kommst.
+Wir bleiben im Haus, {bis} der Regen aufhört.
+Sie arbeitet, {bis} es dunkel wird.
+Er schläft, {bis} der Wecker klingelt.
+Bleib sitzen, {bis} der Bus kommt.
+Ich lerne, {bis} ich müde bin.
+{Bis} du zurückkommst, koche ich das Essen.
+Wir spielen, {bis} die Mutter uns ruft.
+Er läuft, {bis} er nicht mehr kann.
+Sie wartet, {bis} der Arzt kommt.`);
+add("dok (tokom)","während",[],`{Während} ich koche, hört er Musik.
+Sie liest, {während} der Zug fährt.
+{Während} wir essen, sprechen wir nicht.
+Er hört Radio, {während} er arbeitet.
+{Während} die Kinder schlafen, räume ich auf.
+Ich trinke Tee, {während} ich auf dich warte.
+Sie telefoniert, {während} sie kocht.
+{Während} es regnet, bleiben wir im Haus.
+Er singt, {während} er duscht.
+Wir sehen fern, {während} wir Pizza essen.`);
+add("kad","wenn",[],`{Wenn} ich Hunger habe, esse ich einen Apfel.
+Ich rufe dich an, {wenn} ich zu Hause bin.
+{Wenn} es kalt ist, trage ich eine Jacke.
+Wir gehen spazieren, {wenn} die Sonne scheint.
+{Wenn} er kommt, kochen wir zusammen.
+Sie liest ein Buch, {wenn} sie Zeit hat.
+{Wenn} ich müde bin, trinke ich Kaffee.
+Ich fahre mit dem Rad, {wenn} das Wetter schön ist.
+{Wenn} der Bus kommt, steigen wir ein.
+Er sagt Bescheid, {wenn} er fertig ist.`);
+add("ako","wenn",[],`{Wenn} du Hunger hast, kannst du etwas essen.
+Wir bleiben zu Hause, {wenn} es regnet.
+{Wenn} du krank bist, geh zum Arzt.
+Ich helfe dir, {wenn} du das willst.
+{Wenn} du Zeit hast, ruf mich an.
+Er kommt mit, {wenn} wir ihn fragen.
+{Wenn} es morgen schneit, bleiben wir zu Hause.
+Du darfst gehen, {wenn} du deine Aufgaben gemacht hast.
+Wir fahren ans Meer, {wenn} das Wetter gut ist.
+{Wenn} du mich brauchst, bin ich da.`);
+add("ako (u slučaju da)","falls",[],`{Falls} es regnet, nehmen wir einen Schirm mit.
+Ruf mich an, {falls} du Hilfe brauchst.
+{Falls} du Hunger hast, steht Brot im Schrank.
+Nimm eine Jacke mit, {falls} es kalt wird.
+{Falls} er nicht kommt, fangen wir ohne ihn an.
+Ich bleibe zu Hause, {falls} du mich brauchst.
+{Falls} der Zug Verspätung hat, warte bitte am Bahnhof.
+Sag Bescheid, {falls} du keine Zeit hast.
+{Falls} das Wetter schlecht ist, bleiben wir drinnen.
+Nimm Geld mit, {falls} du etwas kaufen möchtest.`);
+add("ukoliko","sofern",[],`Ich komme, {sofern} ich Zeit habe.
+{Sofern} das Wetter gut ist, fahren wir ans Meer.
+Du kannst mitkommen, {sofern} du fertig bist.
+Er bekommt die Stelle, {sofern} er die Prüfung besteht.
+{Sofern} es möglich ist, helfe ich dir.
+Wir treffen uns, {sofern} es nicht regnet.
+Sie kauft das Auto, {sofern} sie genug Geld hat.
+{Sofern} du Fragen hast, melde dich bitte.
+Das Hotel ist frei, {sofern} niemand abgesagt hat.
+Ich rufe an, {sofern} ich die Nummer finde.`);
+add("da (kad bi, nestvarno)","wenn",[],`{Wenn} ich Zeit hätte, würde ich reisen.
+Ich würde ein Haus kaufen, {wenn} ich viel Geld hätte.
+{Wenn} es nicht regnen würde, gingen wir spazieren.
+Er wäre glücklich, {wenn} er Arbeit hätte.
+{Wenn} ich du wäre, würde ich Deutsch lernen.
+Wir würden kommen, {wenn} wir Zeit hätten.
+{Wenn} sie gesund wäre, würde sie mitkommen.
+Ich würde dir helfen, {wenn} ich könnte.
+{Wenn} er reich wäre, würde er ein Boot kaufen.
+Sie würde mehr schlafen, {wenn} sie weniger Arbeit hätte.`);
+add("kao da","als ob",[],`Er tut so, {als ob} er alles wüsste.
+Sie benimmt sich, {als ob} sie krank wäre.
+Er spricht, {als ob} er Chef wäre.
+Das Kind tut so, {als ob} es schlafen würde.
+Es sieht aus, {als ob} es regnen würde.
+Er benimmt sich so, {als ob} er eine Million Euro hätte.
+Sie lacht, {als ob} sie nichts gehört hätte.
+Du tust, {als ob} du mich nicht kennen würdest.
+Es ist kalt, {als ob} es Winter wäre.
+Er isst, {als ob} er seit Tagen nichts gegessen hätte.`);
+const MODES=[["mix","Mešano","Sve vrste pitanja redom, nasumično"],["cl","Rečenice: biraš veznik","Rečenica sa prazninom, ponuđena 4 veznika"],["ct","Rečenice: upisuješ veznik","Rečenica sa prazninom, sam kucaš"],["sd","Veznici: srpski → nemački","Bez rečenice, biraš"],["ds","Veznici: nemački → srpski","Bez rečenice, biraš"],["ty","Veznici: kucanje","Bez rečenice, srpski → nemački"]];
+const GR=[["weil","da"],["wenn","falls","sofern","wenn immer"],["obwohl","auch wenn"]];
+const clash=(a,b)=>a.de===b.de||GR.some(g=>g.includes(a.de)&&g.includes(b.de));
+const uniq=C.filter(x=>C.filter(y=>y.de===x.de).length===1);
+const $=s=>document.querySelector(s),app=$("#app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[()]/g,"").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/\s+/g," ").trim();
+const full=sp=>sp.s.replace(/\{([^}]*)\}/,"<b>$1</b>"),blank=sp=>sp.s.replace(/\{[^}]*\}/,"_____");
+let sel=new Set(C.keys()),mode="cl",count=20,S;
+function home(){
+ app.innerHTML=`<h1>Veznici (Subjunktoren)</h1><p class="sub">${C.length} veznika, po 10 rečenica za svaki (${C.length*10} rečenica).</p>
+ <h2>Veznici</h2><div class="tools"><button data-t="all">Svi</button><button data-t="none">Nijedan</button><button id="ov">Pregled sa primerima</button></div>
+ <div class="chips">${C.map((c,i)=>`<button data-c="${i}" aria-pressed="${sel.has(i)}">${c.de}<small>${c.sr}</small></button>`).join("")}</div>
+ <h2>Vrsta pitanja</h2><div class="card">${MODES.map(m=>`<label class="opt"><input type="radio" name="m" value="${m[0]}" ${mode===m[0]?"checked":""}><span>${m[1]}<small>${m[2]}</small></span></label>`).join("")}</div>
+ <h2>Broj pitanja</h2><div class="card row">${[10,20,50].map(n=>`<button data-n="${n}" style="${count===n?"border-color:var(--acc);font-weight:bold":""}">${n}</button>`).join("")}</div>
+ <button class="go" id="st">Počni kviz</button><p class="sub" id="err" role="alert"></p>`;
+ app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const i=+b.dataset.c;sel.has(i)?sel.delete(i):sel.add(i);b.setAttribute("aria-pressed",sel.has(i))});
+ app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{sel=new Set(b.dataset.t==="all"?[...C.keys()]:[]);home()});
+ app.querySelectorAll("[name=m]").forEach(r=>r.onchange=()=>mode=r.value);
+ app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{count=+b.dataset.n;home()});
+ $("#ov").onclick=overview;
+ $("#st").onclick=()=>{
+  const cs=[...sel].sort((a,b)=>a-b).map(i=>C[i]);
+  if(!cs.length){$("#err").textContent="Izaberi bar jedan veznik.";return}
+  let q=[];
+  const sents=m=>cs.flatMap(c=>c.s.map(s=>({c,s,m})));
+  const conj=m=>cs.filter(c=>m!=="ds"||uniq.includes(c)).map(c=>({c,m}));
+  if(mode==="cl"||mode==="ct")q=sents(mode);
+  else if(mode==="mix")q=[...sents("x").map(x=>({...x,m:Math.random()<.5?"cl":"ct"})),...conj("x").map(x=>({...x,m:["sd","ds","ty"][Math.floor(Math.random()*3)]})).filter(x=>x.m!=="ds"||uniq.includes(x.c))];
+  else q=conj(mode);
+  if(!q.length){$("#err").textContent="Za ovu kombinaciju nema pitanja.";return}
+  S={q:shuf(q).slice(0,count),cs,i:0,ok:0,wrong:[],done:false};ask()}}
+function overview(){
+ app.innerHTML=`<h1>Svi veznici</h1><div class="card"><table>${C.map(c=>`<tr><td><b>${c.de}</b></td><td>${c.sr}</td><td><small>${full({s:c.s[0]})}</small></td></tr>`).join("")}</table></div><button class="go plain" id="bk">Nazad</button>`;
+ $("#bk").onclick=home}
+function opts(c,f){
+ const base=S.cs.length>=6?S.cs:C,out=[c];
+ for(const x of shuf(base.concat(shuf(C)))){if(out.length>=4)break;if(out.some(o=>o[f]===x[f])||clash(c,x)||x===c)continue;out.push(x)}
+ return shuf(out).map(o=>o[f])}
+function build(sp){
+ const c=sp.c,m=sp.m;
+ if(m==="cl"||m==="ct")return{q:blank(sp),h:`Veznik: ${c.sr}`,o:m==="cl"?opts(c,"de"):null,ok:v=>c.alt.some(a=>norm(a)===norm(v)),ans:c.de,info:`${full(sp)}<br><b>${c.de}</b> = ${c.sr}`,item:sp};
+ if(m==="sd")return{q:c.sr,h:"Koji je veznik na nemačkom?",o:opts(c,"de"),ok:v=>v===c.de,ans:c.de,info:`<b>${c.de}</b> = ${c.sr}`,item:sp};
+ if(m==="ds")return{q:c.de,h:"Šta znači ovaj veznik?",o:opts(c,"sr"),ok:v=>v===c.sr,ans:c.sr,info:`<b>${c.de}</b> = ${c.sr}`,item:sp};
+ return{q:c.sr,h:"Upiši veznik na nemačkom.",o:null,ok:v=>c.alt.some(a=>norm(a)===norm(v)),ans:c.de,info:`<b>${c.de}</b> = ${c.sr}`,item:sp}}
+function ask(){
+ if(S.i>=S.q.length)return result();
+ const x=S.x=build(S.q[S.i]);S.done=false;
+ app.innerHTML=`<div class="meta"><span>Pitanje ${S.i+1} od ${S.q.length}</span><span>Tačno: ${S.ok}</span></div><div class="bar"><i style="width:${Math.round(S.i/S.q.length*100)}%"></i></div>
+ <div class="card"><div class="q">${x.q}</div><div class="hint">${x.h}</div>
+ ${x.o?`<div class="ans">${x.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</div>`:`<input type="text" id="t" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="uml">${["ä","ö","ü","ß"].map(c=>`<button data-u="${c}" aria-label="Ubaci ${c}">${c}</button>`).join("")}</div><button class="go" id="chk" style="margin-top:4px">Proveri</button>`}<div id="fb" aria-live="polite"></div></div>`;
+ if(x.o)app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>answer(x.ok(x.o[+b.dataset.k]),b));
+ else{const t=$("#t");t.focus();t.onkeydown=e=>{if(e.key==="Enter"&&!S.done&&t.value.trim())answer(x.ok(t.value),null)};
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{t.value+=b.dataset.u;t.focus()});$("#chk").onclick=()=>{if(t.value.trim())answer(x.ok(t.value),null)}}}
+function answer(good,btn){
+ if(S.done)return;S.done=true;const x=S.x;
+ good?S.ok++:S.wrong.push(x);
+ app.querySelectorAll("[data-k]").forEach(e=>{e.disabled=true;if(x.ok(x.o[+e.dataset.k]))e.classList.add("ok");else if(e===btn)e.classList.add("bad")});
+ const t=$("#t");if(t)t.disabled=true;const c=$("#chk");if(c)c.remove();
+ $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}">${good?"Tačno!":"Nije tačno."}<br>${x.info}</div><button class="go" id="nx">${S.i+1>=S.q.length?"Rezultat":"Dalje"}</button>`;
+ $("#nx").focus();$("#nx").onclick=()=>{S.i++;ask()}}
+function result(){
+ const n=S.q.length,pc=Math.round(S.ok/n*100);
+ app.innerHTML=`<h1>Rezultat</h1><div class="card"><div class="score">${S.ok} / ${n}</div><p class="sub">${pc}% tačnih odgovora.</p></div>
+ ${S.wrong.length?`<h2>Za ponavljanje (${S.wrong.length})</h2><div class="card">${S.wrong.map(x=>`<div class="w">${x.info}</div>`).join("")}</div><button class="go" id="rw">Vežbaj samo greške</button>`:""}
+ <button class="go plain" id="hm">Nazad na početak</button>`;
+ const r=$("#rw");if(r)r.onclick=()=>{S.q=shuf(S.wrong.map(x=>x.item));S.i=0;S.ok=0;S.wrong=[];ask()};$("#hm").onclick=home}
+home();
+</script>
+</body>
+</html>
