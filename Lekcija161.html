@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemački kviz 161: istorija i društvo</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#5d6677;--line:#d9d5ca;--acc:#b3202a;--ok:#1f7a45;--okbg:#e3f3e9;--bad:#b3202a;--badbg:#fbe6e6;--gold:#c98a00;--onacc:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#15181f;--card:#1e222c;--ink:#eceef3;--mut:#9aa3b5;--line:#343a49;--acc:#ef6a72;--ok:#6fd49b;--okbg:#17352a;--bad:#ff8c92;--badbg:#3b2024;--gold:#e8b53a;--onacc:#15181f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:640px;margin:0 auto;padding:10px 16px 40px}
+.top{max-width:640px;margin:0 auto;padding:14px 16px 0}.top a{color:var(--mut);text-decoration:none;font-size:.95rem}
+h1{font-size:1.6rem;margin:.2em 0 .1em}h2{font-size:1.05rem;margin:1.4em 0 .5em}
+.sub{color:var(--mut);margin:0 0 1rem}small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer}label.opt small{display:block}
+input[type=radio],input[type=checkbox]{margin-top:6px;accent-color:var(--acc)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}.ans button:disabled{opacity:1}
+.go{background:var(--acc);color:var(--onacc);border-color:var(--acc);width:100%;margin-top:16px;font-weight:bold}
+.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--acc)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.q{font-size:1.25rem;margin:.5em 0 .2em;font-weight:bold;word-break:break-word}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.ans{display:grid;gap:10px}.ans button{text-align:left}
+.ans button.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ans button.bad,.fb.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{border:1px solid;border-radius:10px;padding:12px;margin-top:14px}.fb small{color:inherit;opacity:.85}
+input[type=text]{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.uml{display:flex;gap:8px;margin:10px 0}.uml button{padding:8px 14px}
+.row{display:flex;gap:10px}.row button{flex:1}
+.built{min-height:56px;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.toks{display:flex;flex-wrap:wrap;gap:8px}.toks button,.built span{padding:8px 12px}
+.built span{background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.score{font-size:2.6rem;font-weight:bold;margin:.1em 0}
+.w{padding:8px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← Početna</a></div>
+<main id="app"></main>
+<script>
+// nemački|srpski|množina ili Perfekt (ako postoji)
+const parseW=s=>{const[d,r,f]=s.split("|");const m=d.match(/^(der|die|das) (.+)$/);return{de:d,sr:r,f:f||"",art:m?m[1]:null,bare:m?m[2]:d}};
+const WG=`der Bau|gradnja|die Bauten
+Bundes-|savezni
+der Bundesstaat|savezna država|die Bundesstaaten
+die Bundesregierung|savezna vlada|die Bundesregierungen
+das Denkmal|spomenik|die Denkmäler
+die Einführung|uvod / uvođenje|die Einführungen
+die Europäische Union|Evropska unija
+europäisch|evropski
+die Flucht|beg|die Fluchten
+der Gegner|protivnik|die Gegner
+die Gewalt|nasilje|die Gewalten
+gewaltvoll|nasilan
+die Macht|moć|die Mächte
+National-|nacionalni
+der Nationalfeiertag|nacionalni praznik|die Nationalfeiertage
+die Nationalhymne|nacionalna himna|die Nationalhymnen
+der Soldat|vojnik|die Soldaten
+der Teil|deo|die Teile
+die Ursache|uzrok|die Ursachen
+der Verlust|gubitak|die Verluste
+fordern|zahtevati|hat gefordert
+protestieren|protestovati|hat protestiert`.split("\n").map(parseW);
+const WW=`die Anzahl|broj|die Anzahlen
+die Garantie|garancija|die Garantien
+die Genehmigung|odobrenje / dozvola|die Genehmigungen
+genehmigen|odobriti|hat genehmigt
+der Hit|hit|die Hits
+die Konsequenz|posledica|die Konsequenzen
+die Vorstellung|zamisao / predstava|die Vorstellungen
+erscheinen|pojaviti se|ist erschienen
+loben|hvaliti|hat gelobt
+zwingen|prisiliti|hat gezwungen
+angeblich|navodno
+eventuell|eventualno
+hinterher|posle / nakon toga`.split("\n").map(parseW);
+const WS=`die Zone|zona|die Zonen
+der Unterschied|razlika|die Unterschiede
+unterschiedlich|različit
+die Bevölkerung|stanovništvo
+das Volk|narod|die Völker
+besetzen|zauzeti|hat besetzt
+entstehen|nastati|ist entstanden
+wirtschaftlich|ekonomski
+verlassen|napustiti|hat verlassen
+immer mehr|sve više
+einführen|uvesti|hat eingeführt
+aufgeben|odustati|hat aufgegeben
+die Betreuung|briga / staranje
+schlimm|loš
+der Schlimmste|najgori
+die Meinungsäußerung|izražavanje mišljenja|die Meinungsäußerungen
+die Verhaftung|hapšenje|die Verhaftungen
+die Not|nevolja|die Nöte
+das Angebot|ponuda|die Angebote
+besuchen|posetiti|hat besucht
+versuchen|pokušati|hat versucht
+ehemalig|bivši
+fliehen|bežati / pobeći|ist geflohen
+der Flüchtling|izbeglica|die Flüchtlinge`.split("\n").map(parseW);
+const ALLW=[...WG,...WW,...WS];
+// rečenica|srpski|vrsta (n imenica, v glagol, a ostalo)
+const SENT=`Der {Bau} der Berliner Mauer begann 1961.|Gradnja Berlinskog zida počela je 1961.|n
+Kalifornien ist ein {Bundesstaat} der USA.|Kalifornija je savezna država SAD.|n
+Die {Bundesregierung} plant ein neues Gesetz.|Savezna vlada planira novi zakon.|n
+Vor dem Rathaus steht ein {Denkmal}.|Ispred gradske kuće stoji spomenik.|n
+Vor der {Einführung} des Euro hat man in Österreich mit Schilling bezahlt.|Pre uvođenja evra u Austriji se plaćalo šilingom.|n
+Die {Europäische Union} hat viele Mitgliedstaaten.|Evropska unija ima mnogo država članica.|n
+Viele Menschen waren auf der {Flucht}.|Mnogi ljudi su bili u begu.|n
+Unser {Gegner} war heute besser.|Naš protivnik je danas bio bolji.|n
+{Gewalt} ist keine Lösung.|Nasilje nije rešenje.|n
+Der König hatte viel {Macht}.|Kralj je imao veliku moć.|n
+Der {Nationalfeiertag} in Österreich ist am 26. Oktober.|Nacionalni praznik u Austriji je 26. oktobra.|n
+Vor dem Spiel wird die {Nationalhymne} gesungen.|Pre utakmice se peva nacionalna himna.|n
+Der {Soldat} durfte nach Hause fahren.|Vojnik je smeo da ide kući.|n
+Der erste {Teil} des Films war langweilig.|Prvi deo filma bio je dosadan.|n
+Die {Ursache} des Unfalls ist noch unklar.|Uzrok nesreće još nije jasan.|n
+Der {Verlust} der Arbeit war für ihn schlimm.|Gubitak posla mu je teško pao.|n
+Die {Anzahl} der Teilnehmer ist begrenzt.|Broj učesnika je ograničen.|n
+Auf den Kühlschrank gibt es zwei Jahre {Garantie}.|Frižider ima garanciju od dve godine.|n
+Für den Umbau brauchen wir eine {Genehmigung}.|Za adaptaciju nam treba dozvola.|n
+Sein Fehler hatte ernste {Konsequenzen}.|Njegova greška je imala ozbiljne posledice.|n
+Ich habe eine andere {Vorstellung} von Urlaub.|Ja imam drugačiju predstavu o odmoru.|n
+Was ist der {Unterschied} zwischen „als“ und „wenn“?|Koja je razlika između „als“ i „wenn“?|n
+Die {Bevölkerung} der Stadt wächst.|Stanovništvo grada raste.|n
+Das {Volk} wollte mehr Freiheit.|Narod je želeo više slobode.|n
+Die {Betreuung} der Kinder ist sehr gut.|Briga o deci je veoma dobra.|n
+Nach der {Verhaftung} kam er ins Gefängnis.|Posle hapšenja je dospeo u zatvor.|n
+Das {Angebot} gilt nur heute.|Ponuda važi samo danas.|n
+Der {Flüchtling} sucht eine Wohnung.|Izbeglica traži stan.|n
+Sie hat mir in der {Not} geholfen.|Pomogla mi je u nevolji.|n
+Die Arbeiter haben mehr Lohn {gefordert}.|Radnici su zahtevali veću platu.|v
+Viele Menschen haben gegen das Gesetz {protestiert}.|Mnogi ljudi su protestovali protiv zakona.|v
+Der Chef hat meinen Urlaub {genehmigt}.|Šef je odobrio moj odmor.|v
+Das Buch ist letztes Jahr {erschienen}.|Knjiga se pojavila prošle godine.|v
+Die Lehrerin hat mich {gelobt}.|Nastavnica me je pohvalila.|v
+Niemand hat dich {gezwungen}.|Niko te nije prisilio.|v
+Der Platz ist leider {besetzt}.|Mesto je nažalost zauzeto.|v
+Das Problem ist erst gestern {entstanden}.|Problem je nastao tek juče.|v
+Er hat seine Heimat {verlassen}.|On je napustio svoju domovinu.|v
+Die Firma hat ein neues System {eingeführt}.|Firma je uvela novi sistem.|v
+Ich habe das Rauchen {aufgegeben}.|Odustao sam od pušenja.|v
+Wir haben gestern meine Oma {besucht}.|Juče smo posetili moju baku.|v
+Ich habe {versucht}, dich anzurufen.|Pokušao sam da te pozovem.|v
+Die Familie ist vor dem Krieg {geflohen}.|Porodica je pobegla od rata.|v
+Er ist {angeblich} krank.|On je navodno bolestan.|a
+Wir kommen {eventuell} später.|Eventualno dolazimo kasnije.|a
+Erst essen wir, {hinterher} gehen wir spazieren.|Prvo jedemo, posle idemo u šetnju.|a
+Das {ehemalige} Kino ist jetzt ein Restaurant.|Bivši bioskop je sada restoran.|a
+Die beiden Brüder sind sehr {unterschiedlich}.|Dva brata su veoma različita.|a
+{Immer mehr} Leute fahren mit dem Rad.|Sve više ljudi vozi bicikl.|a
+Das Land hat {wirtschaftliche} Probleme.|Zemlja ima ekonomske probleme.|a
+Das Wetter war gestern wirklich {schlimm}.|Vreme je juče bilo zaista loše.|a`.split("\n").map(l=>{const[r,sr,c]=l.split("|");const w=r.match(/\{(.+?)\}/)[1];return{de:r.replace(/[{}]/g,""),gap:r.replace(/\{.+?\}/,"_____"),w,sr,c}});
+const GROUPS=[["wg",`Geschichtliches (${WG.length})`,"Istorija i država, iz knjige",WG],["ww",`Weitere wichtige Wörter (${WW.length})`,"Iz knjige",WW],["ws",`Reči iz sveske (${WS.length})`,"Samo one kojih nema u knjizi",WS]];
+const MODES=[["Reči",[["wd","Nemački → srpski","Biraš prevod"],["ws","Srpski → nemački","Biraš nemačku reč"],["wt","Srpski → nemački, kucanje","Upisuješ reč"],["wa","Član (der/die/das)","Samo imenice"],["wp","Množina, kucanje","Npr. das Denkmal → die Denkmäler"],["wv","Perfekt, kucanje","Npr. fliehen → ist geflohen"]]],[`Rečenice (${SENT.length}, moj dodatak)`,[["sk","Dopuni reč","Rečenica sa prazninom, biraš reč"],["sy","Dopuni reč, kucanje","Dobijaš prvo slovo"],["sd","Nemački → srpski","Biraš prevod rečenice"],["ss","Srpski → nemački","Biraš nemačku rečenicu"],["sc","Složi rečenicu","Ređaš reči pravilnim redosledom"]]]];
+const $=s=>document.querySelector(s),app=$("#app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/\([^)]*\)/g,"").replace(/[.?!,;:„“"-]/g,"").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/\s+/g," ").trim();
+const parts=w=>w.sr.split(" / ").map(norm);
+const clash=(a,b)=>a===b||parts(a).some(p=>parts(b).includes(p));
+const NOART=["der Teil","der Schlimmste"];
+let sel=new Set(["wg","ww","ws"]),mode="wd",count=20,S;
+function pool(m){
+ if(m[0]==="s")return SENT;
+ const p=GROUPS.filter(g=>sel.has(g[0])).flatMap(g=>g[3]);
+ return m==="wa"?p.filter(w=>w.art&&!NOART.includes(w.de)):m==="wp"?p.filter(w=>w.art&&w.f):m==="wv"?p.filter(w=>!w.art&&w.f):p}
+function home(){
+ app.innerHTML=`<h1>Kviz 161: istorija i društvo</h1><p class="sub">${ALLW.length} reči iz knjige i sveske i ${SENT.length} rečenica.</p>
+ <div class="card"><b>Lako se pomeša</b><br>besuchen = posetiti · versuchen = pokušati<br>die Flucht = beg · fliehen = bežati · der Flüchtling = izbeglica<br>der Teil = deo celine · das Teil = komad, rezervni deo</div>
+ <h2>Reči</h2><div class="card">${GROUPS.map(g=>`<label class="opt"><input type="checkbox" data-g="${g[0]}" ${sel.has(g[0])?"checked":""}><span>${g[1]}<small>${g[2]}</small></span></label>`).join("")}</div>
+ ${MODES.map(g=>`<h2>Vrsta pitanja: ${g[0]}</h2><div class="card">${g[1].map(m=>`<label class="opt"><input type="radio" name="m" value="${m[0]}" ${mode===m[0]?"checked":""}><span>${m[1]}<small>${m[2]}</small></span></label>`).join("")}</div>`).join("")}
+ <h2>Broj pitanja</h2><div class="card row">${[10,20,0].map(n=>`<button data-n="${n}" style="${count===n?"border-color:var(--acc);font-weight:bold":""}">${n||"Sva"}</button>`).join("")}</div>
+ <button class="go" id="st">Počni kviz</button><p class="sub" id="err" role="alert"></p>`;
+ app.querySelectorAll("[data-g]").forEach(c=>c.onchange=()=>{c.checked?sel.add(c.dataset.g):sel.delete(c.dataset.g)});
+ app.querySelectorAll("[name=m]").forEach(r=>r.onchange=()=>mode=r.value);
+ app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{count=+b.dataset.n;home()});
+ $("#st").onclick=()=>{const p=pool(mode);
+  if(!p.length){$("#err").textContent="Uključi bar jednu grupu reči.";return}
+  S={all:p,q:shuf(p).slice(0,count||p.length),i:0,ok:0,wrong:[],done:false};ask()}}
+function build(w){
+ const m=mode;
+ if(m[0]==="w"){
+  const info=`<b>${w.de}</b><br>${w.sr}${w.f?`<br><small>${w.art?"množina":"Perfekt"}: ${w.f}</small>`:""}`;
+  if(m==="wa")return{q:w.bare,h:`Koji je član? (${w.sr})`,o:["der","die","das"],a:w.art,info:info+(/ung$/.test(w.de)?"<br><small>Imenice na -ung su uvek die.</small>":"")};
+  if(m==="wp")return{q:w.de,h:`Upiši množinu. (${w.sr})`,type:1,ok:v=>[w.f,w.f.slice(4)].some(x=>norm(x)===norm(v)),info};
+  if(m==="wv")return{q:w.de,h:`Upiši Perfekt sa hat ili ist. (${w.sr})`,type:1,ok:v=>norm(v)===norm(w.f),info};
+  if(m==="wt")return{q:w.sr,h:"Upiši na nemačkom (sa članom, ako je imenica).",type:1,ok:v=>[w.de,w.bare,...(w.de==="der Teil"?["das Teil"]:[])].some(x=>norm(x)===norm(v)),info};
+  const o=[w];for(const x of shuf(ALLW)){if(o.length>3)break;if(!o.some(y=>clash(x,y)))o.push(x)}
+  const k=m==="wd"?"sr":"de";return{q:m==="wd"?w.de:w.sr,h:m==="wd"?"Šta znači?":"Kako se kaže na nemačkom?",o:shuf(o).map(x=>x[k]),a:w[k],info}}
+ const info=`<b>${w.de}</b><br>${w.sr}`;
+ if(m==="sk")return{q:w.gap,h:w.sr,o:shuf([w,...shuf(SENT.filter(x=>x!==w&&x.c===w.c)).slice(0,3)]).map(x=>x.w),a:w.w,info};
+ if(m==="sy")return{q:w.gap,h:`${w.sr} (počinje na: ${w.w[0]})`,type:1,ok:v=>norm(v)===norm(w.w),info};
+ if(m==="sd"||m==="ss"){const k=m==="sd"?"sr":"de";
+  return{q:m==="sd"?w.de:w.sr,h:m==="sd"?"Šta znači ova rečenica?":"Koja je nemačka rečenica tačna?",o:shuf([w,...shuf(SENT.filter(x=>x!==w)).slice(0,3)]).map(x=>x[k]),a:w[k],info}}
+ return{q:w.sr,h:"Složi nemačku rečenicu: dodiruj reči redom.",scr:w.de.split(" "),ok:v=>v===w.de,info}}
+function ask(){
+ if(S.i>=S.q.length)return result();
+ const w=S.q[S.i],x=S.x=build(w);S.done=false;S.pick=[];
+ let body;
+ if(x.o)body=`<div class="ans">${x.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</div>`;
+ else if(x.type)body=`<input type="text" id="t" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="uml">${["ä","ö","ü","ß"].map(c=>`<button data-u="${c}" aria-label="Ubaci ${c}">${c}</button>`).join("")}</div><button class="go" id="chk" style="margin-top:4px">Proveri</button>`;
+ else{x.tok=shuf(x.scr.map((t,i)=>({t,i})));body=`<div class="built" id="bl" aria-live="polite"></div><div class="toks" id="tk"></div><div class="row" style="margin-top:12px"><button id="und">Poništi</button><button id="chk" class="go" style="margin-top:0">Proveri</button></div>`}
+ app.innerHTML=`<div class="meta"><span>Pitanje ${S.i+1} od ${S.q.length}</span><span>Tačno: ${S.ok}</span></div><div class="bar"><i style="width:${Math.round(S.i/S.q.length*100)}%"></i></div>
+ <div class="card"><div class="q">${x.q}</div><div class="hint">${x.h}</div>${body}<div id="fb" aria-live="polite"></div></div>`;
+ if(x.o)app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>fin(x.o[+b.dataset.k]===x.a,b));
+ else if(x.type){const t=$("#t");t.focus();t.onkeydown=e=>{if(e.key==="Enter"&&!S.done&&t.value.trim())fin(x.ok(t.value))};
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{t.value+=b.dataset.u;t.focus()});$("#chk").onclick=()=>{if(t.value.trim())fin(x.ok(t.value))}}
+ else{const draw=()=>{$("#bl").innerHTML=S.pick.map(i=>`<span>${x.scr[i]}</span>`).join("");
+   $("#tk").innerHTML=x.tok.map(o=>`<button data-i="${o.i}" ${S.pick.includes(o.i)?"disabled":""}>${o.t}</button>`).join("");
+   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{if(!S.done){S.pick.push(+b.dataset.i);draw()}})};draw();
+  $("#und").onclick=()=>{if(!S.done){S.pick.pop();draw()}};
+  $("#chk").onclick=()=>{if(S.done||S.pick.length<x.scr.length)return;fin(x.ok(S.pick.map(i=>x.scr[i]).join(" ")))}}}
+function fin(good,btn){
+ if(S.done)return;S.done=true;const x=S.x;
+ good?S.ok++:S.wrong.push(S.q[S.i]);
+ app.querySelectorAll("[data-k]").forEach(e=>{e.disabled=true;if(x.o[+e.dataset.k]===x.a)e.classList.add("ok");else if(e===btn)e.classList.add("bad")});
+ app.querySelectorAll("#tk button,#und,#chk,#t").forEach(e=>e.disabled=true);
+ $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}">${good?"Tačno!":"Nije tačno."}<br>${x.info}</div><button class="go" id="nx">${S.i+1>=S.q.length?"Rezultat":"Dalje"}</button>`;
+ $("#nx").focus();$("#nx").onclick=()=>{S.i++;ask()}}
+function result(){
+ const n=S.q.length,pc=Math.round(S.ok/n*100);
+ app.innerHTML=`<h1>Rezultat</h1><div class="card"><div class="score">${S.ok} / ${n}</div><p class="sub">${pc}% tačnih odgovora.</p></div>
+ ${S.wrong.length?`<h2>Za ponavljanje (${S.wrong.length})</h2><div class="card">${S.wrong.map(w=>`<div class="w"><b>${w.de}</b><br>${w.sr}</div>`).join("")}</div><button class="go" id="rw">Vežbaj samo greške</button>`:""}
+ <button class="go plain" id="hm">Nazad na početak</button>`;
+ const r=$("#rw");if(r)r.onclick=()=>{S.q=shuf(S.wrong);S.i=0;S.ok=0;S.wrong=[];ask()};$("#hm").onclick=home}
+home();
+</script>
+</body>
+</html>
