@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nemački kviz 163: Passiv sa modalnim glagolima</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#5d6677;--line:#d9d5ca;--acc:#b3202a;--ok:#1f7a45;--okbg:#e3f3e9;--bad:#b3202a;--badbg:#fbe6e6;--gold:#c98a00;--onacc:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#15181f;--card:#1e222c;--ink:#eceef3;--mut:#9aa3b5;--line:#343a49;--acc:#ef6a72;--ok:#6fd49b;--okbg:#17352a;--bad:#ff8c92;--badbg:#3b2024;--gold:#e8b53a;--onacc:#15181f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:640px;margin:0 auto;padding:10px 16px 40px}
+.top{max-width:640px;margin:0 auto;padding:14px 16px 0}.top a{color:var(--mut);text-decoration:none;font-size:.95rem}
+h1{font-size:1.6rem;margin:.2em 0 .1em}h2{font-size:1.05rem;margin:1.4em 0 .5em}
+.sub{color:var(--mut);margin:0 0 1rem}small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer}label.opt small{display:block}
+input[type=radio],input[type=checkbox]{margin-top:6px;accent-color:var(--acc)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}.ans button:disabled{opacity:1}
+.go{background:var(--acc);color:var(--onacc);border-color:var(--acc);width:100%;margin-top:16px;font-weight:bold}
+.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--acc)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.q{font-size:1.25rem;margin:.5em 0 .2em;font-weight:bold;word-break:break-word}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.ans{display:grid;gap:10px}.ans button{text-align:left}
+.ans button.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ans button.bad,.fb.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{border:1px solid;border-radius:10px;padding:12px;margin-top:14px}.fb small{color:inherit;opacity:.85}
+input[type=text]{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.uml{display:flex;gap:8px;margin:10px 0}.uml button{padding:8px 14px}
+.row{display:flex;gap:10px}.row button{flex:1}
+.built{min-height:56px;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px}
+.toks{display:flex;flex-wrap:wrap;gap:8px}.toks button,.built span{padding:8px 12px}
+.built span{background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.score{font-size:2.6rem;font-weight:bold;margin:.1em 0}
+.w{padding:8px 0;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rule{font-size:1.05rem;margin:0 0 .4em}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← Početna</a></div>
+<main id="app"></main>
+<script>
+const SENT=`Das Zimmer muss heute noch aufgeräumt werden. — Soba mora još danas da se pospremi.
+Hier darf nicht geraucht werden. — Ovde ne sme da se puši.
+Die E-Mail kann sofort beantwortet werden. — Na mejl može odmah da se odgovori.
+Das Fenster soll geschlossen werden. — Prozor treba da se zatvori.
+Die Rechnungen müssen pünktlich bezahlt werden. — Računi moraju na vreme da se plate.
+Der Tisch kann für vier Personen reserviert werden. — Sto može da se rezerviše za četiri osobe.
+Im Museum darf nicht fotografiert werden. — U muzeju ne sme da se fotografiše.
+Die Hausaufgabe muss bis morgen gemacht werden. — Domaći zadatak mora da se uradi do sutra.
+Der Hund muss jeden Tag ausgeführt werden. — Pas mora svaki dan da se izvede u šetnju.
+Das Paket kann bei der Post abgeholt werden. — Paket može da se podigne u pošti.
+Die Kinder sollen um acht Uhr ins Bett gebracht werden. — Deca treba da se stave u krevet u osam sati.
+Das Auto muss in die Werkstatt gebracht werden. — Auto mora da se odveze u radionicu.
+Der Text soll ins Deutsche übersetzt werden. — Tekst treba da se prevede na nemački.
+Die Tür darf nicht offen gelassen werden. — Vrata ne smeju da se ostave otvorena.
+Die Blumen müssen zweimal pro Woche gegossen werden. — Cveće mora da se zaliva dva puta nedeljno.
+Der Termin kann leider nicht verschoben werden. — Termin nažalost ne može da se pomeri.
+Die Küche soll nach dem Kochen geputzt werden. — Kuhinja treba da se očisti posle kuvanja.
+Diese Datei kann nicht geöffnet werden. — Ova datoteka ne može da se otvori.
+Der Müll muss getrennt werden. — Smeće mora da se razvrstava.
+Das Licht muss beim Verlassen ausgeschaltet werden. — Svetlo mora da se isključi pri izlasku.
+Die Fahrkarte muss vor der Fahrt entwertet werden. — Karta mora da se poništi pre vožnje.
+Im Flugzeug darf das Handy nicht benutzt werden. — U avionu telefon ne sme da se koristi.
+Die Bewerbung kann per E-Mail geschickt werden. — Prijava može da se pošalje mejlom.
+Das Passwort soll regelmäßig geändert werden. — Lozinka treba redovno da se menja.
+Die Wäsche muss noch gebügelt werden. — Veš mora još da se opegla.
+Das Problem kann schnell gelöst werden. — Problem može brzo da se reši.
+Der Vertrag muss von beiden Seiten unterschrieben werden. — Ugovor moraju da potpišu obe strane.
+Die Medikamente dürfen nicht ohne Rezept verkauft werden. — Lekovi ne smeju da se prodaju bez recepta.
+Das Brot soll in der Bäckerei gekauft werden. — Hleb treba da se kupi u pekari.
+Der Computer muss neu gestartet werden. — Kompjuter mora ponovo da se pokrene.
+Die Möbel können am Freitag geliefert werden. — Nameštaj može da se isporuči u petak.
+In der Bibliothek darf nicht laut gesprochen werden. — U biblioteci ne sme glasno da se priča.
+Die Wohnung muss vor dem Umzug gestrichen werden. — Stan mora da se okreči pre selidbe.
+Der Kuchen kann schon gegessen werden. — Kolač može već da se jede.
+Die Daten müssen täglich gespeichert werden. — Podaci moraju svakodnevno da se čuvaju.
+Der Brief soll sofort abgeschickt werden. — Pismo treba odmah da se pošalje.
+Diese Straße darf nur von Anwohnern befahren werden. — Ovom ulicom smeju da voze samo stanari.
+Das Fahrrad kann hier kostenlos geparkt werden. — Bicikl može ovde besplatno da se parkira.
+Die Fehler müssen im Test korrigiert werden. — Greške moraju da se isprave na testu.
+Der Fernseher soll abends nicht zu laut eingestellt werden. — Televizor uveče ne treba da se pojačava preglasno.
+Die Gäste müssen pünktlich abgeholt werden. — Gosti moraju na vreme da se pokupe.
+Das Formular muss vollständig ausgefüllt werden. — Formular mora u potpunosti da se popuni.
+Der Kaffee kann in der Kantine getrunken werden. — Kafa može da se popije u kantini.
+Die Regeln müssen von allen beachtet werden. — Pravila moraju svi da poštuju.
+Das Gemüse soll vor dem Kochen gewaschen werden. — Povrće treba da se opere pre kuvanja.
+Der Ausweis muss bei der Kontrolle gezeigt werden. — Lična karta mora da se pokaže na kontroli.
+Das Buch kann für vier Wochen ausgeliehen werden. — Knjiga može da se pozajmi na četiri nedelje.
+Die Heizung soll im Sommer ausgeschaltet werden. — Grejanje treba da se isključi leti.
+Der Tisch muss noch gedeckt werden. — Sto mora još da se postavi.
+Diese Jacke darf nicht in der Maschine gewaschen werden. — Ova jakna ne sme da se pere u mašini.
+Die Präsentation muss bis Montag vorbereitet werden. — Prezentacija mora da se pripremi do ponedeljka.
+Der Film kann auch auf Deutsch angesehen werden. — Film može da se pogleda i na nemačkom.
+Die Schuhe sollen im Flur ausgezogen werden. — Cipele treba da se izuju u hodniku.
+Das Geschirr muss in die Spülmaschine gestellt werden. — Posuđe mora da se stavi u mašinu za sudove.
+Der Flug kann noch kostenlos storniert werden. — Let može još besplatno da se otkaže.
+Hier darf kein Auto abgestellt werden. — Ovde ne sme da se parkira auto.
+Die Adresse soll deutlich geschrieben werden. — Adresa treba da se napiše čitko.
+Die Sprache kann nur durch Übung gelernt werden. — Jezik može da se nauči samo vežbanjem.
+Das Fenster muss wegen der Kälte geschlossen werden. — Prozor mora da se zatvori zbog hladnoće.
+Die Suppe soll heiß serviert werden. — Supa treba da se servira vruća.
+Der Bericht muss noch heute gedruckt werden. — Izveštaj mora još danas da se odštampa.
+Die Rechnung kann mit Karte bezahlt werden. — Račun može da se plati karticom.
+Der Arzt muss sofort angerufen werden. — Lekar mora odmah da se pozove.
+Die Papiere dürfen nicht weggeworfen werden. — Papiri ne smeju da se bace.
+Das Essen kann schon auf den Tisch gestellt werden. — Hrana može već da se stavi na sto.
+Die Nachrichten sollen nicht nur abends gelesen werden. — Vesti ne treba da se čitaju samo uveče.
+Der Keller muss endlich aufgeräumt werden. — Podrum mora konačno da se raspremi.
+Das Fahrrad soll nachts abgeschlossen werden. — Bicikl treba noću da se zaključa.
+Die Arbeit kann im Team schneller erledigt werden. — Posao može brže da se završi u timu.
+Der Urlaub muss einen Monat vorher beantragt werden. — Odmor mora da se zatraži mesec dana unapred.
+Das Glas soll vorsichtig getragen werden. — Čaša treba da se nosi pažljivo.
+Die Tiere dürfen im Zoo nicht gefüttert werden. — Životinje ne smeju da se hrane u zoološkom vrtu.
+Der Kurs kann online besucht werden. — Kurs može da se pohađa onlajn.
+Die Heizkosten müssen jedes Jahr überprüft werden. — Troškovi grejanja moraju svake godine da se provere.
+Die Informationen können auf der Webseite gefunden werden. — Informacije mogu da se nađu na veb-sajtu.
+Das Bild soll an die Wand gehängt werden. — Slika treba da se okači na zid.
+Die Kinder müssen von der Schule abgeholt werden. — Deca moraju da se pokupe iz škole.
+Der Raum darf nur mit Erlaubnis betreten werden. — U prostoriju sme da se uđe samo uz dozvolu.
+Die Datei muss vor dem Schließen gespeichert werden. — Datoteka mora da se sačuva pre zatvaranja.
+Das Ticket kann am Automaten gekauft werden. — Karta može da se kupi na automatu.
+Die Fenster müssen geputzt werden. — Prozori moraju da se operu.
+Der Mantel soll in den Schrank gehängt werden. — Kaput treba da se okači u orman.
+Diese Frage kann nicht einfach beantwortet werden. — Na ovo pitanje ne može jednostavno da se odgovori.
+Die Tür muss abends abgeschlossen werden. — Vrata moraju uveče da se zaključaju.
+Das Gerät darf nicht im Wasser gereinigt werden. — Uređaj ne sme da se čisti u vodi.
+Der Termin muss telefonisch bestätigt werden. — Termin mora da se potvrdi telefonom.
+Die Aufgaben sollen allein gelöst werden. — Zadaci treba da se reše samostalno.
+Das Geld kann auf mein Konto überwiesen werden. — Novac može da se uplati na moj račun.
+Der Teppich muss gesaugt werden. — Tepih mora da se usisa.
+Die Medikamente sollen nach dem Essen eingenommen werden. — Lekovi treba da se uzimaju posle jela.
+Der Schreibtisch kann neben das Fenster gestellt werden. — Radni sto može da se stavi pored prozora.
+Die Regeln dürfen nicht gebrochen werden. — Pravila ne smeju da se krše.
+Das Wasser muss vor dem Trinken abgekocht werden. — Voda mora da se prokuva pre pijenja.
+Die Zeitung kann auch digital gelesen werden. — Novine mogu da se čitaju i digitalno.
+Der Fehler soll sofort gemeldet werden. — Greška treba odmah da se prijavi.
+Die Kleidung muss sortiert werden. — Odeća mora da se sortira.
+Das Museum kann sonntags kostenlos besucht werden. — Muzej može nedeljom besplatno da se poseti.
+Die Pflanzen sollen nicht in die direkte Sonne gestellt werden. — Biljke ne treba da se stavljaju na direktno sunce.
+Der Schlüssel muss an der Rezeption abgegeben werden. — Ključ mora da se preda na recepciji.
+Das Ziel soll von allen erreicht werden. — Svi treba da dostignu cilj.`.split("\n").map(l=>{const[de,sr]=l.split(" — ");const p=de.match(/(\S+) werden\.$/)[1],f=de.match(/\b(muss|müssen|kann|können|soll|sollen|darf|dürfen)\b/)[1];return{de,sr,p,f}});
+// infinitiv|Partizip II|srpski
+const VERBS=`aufräumen|aufgeräumt|pospremiti
+rauchen|geraucht|pušiti
+beantworten|beantwortet|odgovoriti (na nešto)
+schließen|geschlossen|zatvoriti
+bezahlen|bezahlt|platiti
+reservieren|reserviert|rezervisati
+fotografieren|fotografiert|fotografisati
+machen|gemacht|uraditi
+ausführen|ausgeführt|izvesti (psa u šetnju)
+abholen|abgeholt|podići / pokupiti
+bringen|gebracht|odvesti / doneti
+übersetzen|übersetzt|prevesti
+lassen|gelassen|ostaviti
+gießen|gegossen|zaliti (cveće)
+verschieben|verschoben|pomeriti / odložiti
+putzen|geputzt|očistiti
+öffnen|geöffnet|otvoriti
+trennen|getrennt|razdvojiti / razvrstati
+ausschalten|ausgeschaltet|isključiti
+entwerten|entwertet|poništiti (kartu)
+benutzen|benutzt|koristiti
+schicken|geschickt|poslati
+ändern|geändert|promeniti
+bügeln|gebügelt|peglati
+lösen|gelöst|rešiti
+unterschreiben|unterschrieben|potpisati
+verkaufen|verkauft|prodati
+kaufen|gekauft|kupiti
+starten|gestartet|pokrenuti
+liefern|geliefert|isporučiti
+sprechen|gesprochen|govoriti
+streichen|gestrichen|okrečiti
+essen|gegessen|jesti
+speichern|gespeichert|sačuvati (podatke)
+abschicken|abgeschickt|poslati
+befahren|befahren|voziti (nekom ulicom)
+parken|geparkt|parkirati
+korrigieren|korrigiert|ispraviti
+einstellen|eingestellt|podesiti
+ausfüllen|ausgefüllt|popuniti
+trinken|getrunken|piti
+beachten|beachtet|poštovati (pravila)
+waschen|gewaschen|prati
+zeigen|gezeigt|pokazati
+ausleihen|ausgeliehen|pozajmiti
+decken|gedeckt|postaviti (sto)
+vorbereiten|vorbereitet|pripremiti
+ansehen|angesehen|pogledati
+ausziehen|ausgezogen|izuti / skinuti
+stellen|gestellt|staviti
+stornieren|storniert|otkazati
+abstellen|abgestellt|parkirati / ostaviti (vozilo)
+schreiben|geschrieben|napisati
+lernen|gelernt|naučiti
+servieren|serviert|servirati
+drucken|gedruckt|odštampati
+anrufen|angerufen|pozvati (telefonom)
+wegwerfen|weggeworfen|baciti (u smeće)
+lesen|gelesen|čitati
+abschließen|abgeschlossen|zaključati
+erledigen|erledigt|završiti / obaviti
+beantragen|beantragt|zatražiti (zahtevom)
+tragen|getragen|nositi
+füttern|gefüttert|hraniti
+besuchen|besucht|posetiti / pohađati
+überprüfen|überprüft|proveriti
+finden|gefunden|naći
+hängen|gehängt|okačiti
+betreten|betreten|ući (u prostoriju)
+reinigen|gereinigt|očistiti
+bestätigen|bestätigt|potvrditi
+überweisen|überwiesen|uplatiti
+saugen|gesaugt|usisati
+einnehmen|eingenommen|uzeti (lek)
+brechen|gebrochen|prekršiti / slomiti
+abkochen|abgekocht|prokuvati
+melden|gemeldet|prijaviti
+sortieren|sortiert|sortirati
+abgeben|abgegeben|predati
+erreichen|erreicht|dostići`.split("\n").map(l=>{const[i,p,sr]=l.split("|");return{de:i,p,sr}});
+const FORMS=[["müssen","muss","müssen","morati"],["können","kann","können","moći"],["sollen","soll","sollen","trebati"],["dürfen","darf","dürfen","smeti (uz nicht / kein: ne smeti)"]];
+const modal=s=>FORMS.findIndex(f=>f[1]===s.f||f[2]===s.f);
+SENT.forEach(s=>{s.m=modal(s);s.v=VERBS.find(v=>v.p===s.p)});
+const MODES=[["Rečenice",[["sd","Nemački → srpski","Biraš prevod rečenice"],["ss","Srpski → nemački","Biraš nemačku rečenicu"],["sm","Dopuni modalni glagol","muss / müssen, kann / können, soll / sollen, darf / dürfen"],["sp","Dopuni Partizip II","Biraš tačan oblik"],["su","Dopuni Partizip II, kucanje","Dobijaš infinitiv, upisuješ Partizip II"],["sg","Nađi pravilnu rečenicu","Prepoznaješ tačan kraj: Partizip II + werden"],["sc","Složi rečenicu","Ređaš reči pravilnim redosledom"],["sx","Srpski → nemački, kucanje","Upisuješ celu rečenicu"]]],["Glagoli",[["vd","Nemački → srpski","Biraš prevod"],["vs","Srpski → nemački","Biraš nemački glagol"],["vt","Srpski → nemački, kucanje","Upisuješ infinitiv"],["vp","Infinitiv → Partizip II, kucanje","Npr. schließen → geschlossen"]]]];
+const $=s=>document.querySelector(s),app=$("#app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/\([^)]*\)/g,"").replace(/[.?!,;:„“"]/g,"").replace(/-/g,"").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/\s+/g," ").trim();
+const parts=v=>v.sr.split(" / ").map(norm);
+const NEAR=[["putzen","reinigen","waschen"],["stellen","bringen","hängen","lassen"],["schließen","abschließen"],["machen","erledigen"],["lassen","abstellen"]];
+const clash=(a,b)=>a===b||parts(a).some(p=>parts(b).includes(p))||NEAR.some(g=>g.includes(a.de)&&g.includes(b.de));
+let sel=new Set([0,1,2,3]),mode="sd",count=20,S;
+const isS=m=>m[0]==="s";
+function home(){
+ app.innerHTML=`<h1>Kviz 163: Passiv sa modalnim glagolima</h1><p class="sub">${SENT.length} rečenica i ${VERBS.length} glagola iz njih.</p>
+ <div class="card"><p class="rule"><b>modalni glagol + … + Partizip II + werden</b></p>Das Zimmer <b>muss</b> heute noch <b>aufgeräumt werden</b>.<br><small>Modalni glagol je na 2. mestu i menja se prema subjektu. Partizip II i werden stoje na kraju i ne menjaju se.</small></div>
+ <h2>Modalni glagoli (za vežbe sa rečenicama)</h2><div class="card">${FORMS.map((f,i)=>`<label class="opt"><input type="checkbox" data-g="${i}" ${sel.has(i)?"checked":""}><span>${f[0]} (${SENT.filter(s=>s.m===i).length})<small>${f[3]}</small></span></label>`).join("")}</div>
+ ${MODES.map(g=>`<h2>Vrsta pitanja: ${g[0]}</h2><div class="card">${g[1].map(m=>`<label class="opt"><input type="radio" name="m" value="${m[0]}" ${mode===m[0]?"checked":""}><span>${m[1]}<small>${m[2]}</small></span></label>`).join("")}</div>`).join("")}
+ <h2>Broj pitanja</h2><div class="card row">${[10,20,50,0].map(n=>`<button data-n="${n}" style="${count===n?"border-color:var(--acc);font-weight:bold":""}">${n||"Sva"}</button>`).join("")}</div>
+ <button class="go" id="st">Počni kviz</button><p class="sub" id="err" role="alert"></p><button class="go plain" id="ov" style="margin-top:0">Pregled svih glagola</button>`;
+ app.querySelectorAll("[data-g]").forEach(c=>c.onchange=()=>{c.checked?sel.add(+c.dataset.g):sel.delete(+c.dataset.g)});
+ app.querySelectorAll("[name=m]").forEach(r=>r.onchange=()=>mode=r.value);
+ app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{count=+b.dataset.n;home()});
+ $("#ov").onclick=overview;
+ $("#st").onclick=()=>{
+  const p=isS(mode)?SENT.filter(s=>sel.has(s.m)):VERBS;
+  if(!p.length){$("#err").textContent="Izaberi bar jedan modalni glagol.";return}
+  S={all:p,q:shuf(p).slice(0,count||p.length),i:0,ok:0,wrong:[],done:false};ask()}}
+function overview(){
+ app.innerHTML=`<h1>Svi glagoli</h1><div class="card"><table><tr><th>Infinitiv</th><th>Partizip II</th><th>Srpski</th></tr>${VERBS.map(v=>`<tr><td><b>${v.de}</b></td><td>${v.p}</td><td>${v.sr}</td></tr>`).join("")}</table></div><button class="go plain" id="bk">Nazad</button>`;
+ $("#bk").onclick=home;scrollTo(0,0)}
+const near=w=>shuf(VERBS.filter(x=>!clash(x,w))).filter((x,i,a)=>!a.slice(0,i).some(y=>clash(x,y)));
+function build(w){
+ const m=mode;
+ if(!isS(m)){
+  const info=`<b>${w.de}</b> – ${w.p}<br>${w.sr}`;
+  if(m==="vd")return{q:w.de,h:"Šta znači?",o:shuf([w,...near(w).slice(0,3)]).map(x=>x.sr),a:w.sr,info};
+  if(m==="vs")return{q:w.sr,h:"Kako se kaže na nemačkom?",o:shuf([w,...near(w).slice(0,3)]).map(x=>x.de),a:w.de,info};
+  if(m==="vt")return{q:w.sr,h:"Upiši infinitiv na nemačkom.",type:1,ok:v=>VERBS.some(x=>norm(x.de)===norm(v)&&parts(x).some(p=>parts(w).includes(p))),info};
+  return{q:w.de,h:`Upiši Partizip II. (${w.sr})`,type:1,ok:v=>norm(v)===norm(w.p),info}}
+ const info=`<b>${w.de}</b><br>${w.sr}<br><small>${w.v.de} – ${w.p}</small>`,stem=w.de.slice(0,-(w.p.length+8));
+ if(m==="sd"||m==="ss"){const k=m==="sd"?"sr":"de",o=shuf(SENT.filter(x=>x!==w&&x.sr!==w.sr)).slice(0,3);
+  return{q:m==="sd"?w.de:w.sr,h:m==="sd"?"Šta znači ova rečenica?":"Koja je nemačka rečenica tačna?",o:shuf([w,...o]).map(x=>x[k]),a:w[k],info}}
+ if(m==="sm"){const f=FORMS[w.m],n=w.f===f[1]?1:2;
+  return{q:w.de.replace(w.f,"_____"),h:w.sr,o:shuf([w.f,f[3-n],...shuf(FORMS.filter(x=>x!==f)).slice(0,2).map(x=>x[n])]),a:w.f,info:`${info}<br><small>${f[0]}: er/sie/es ${f[1]}, sie (množina) ${f[2]}</small>`}}
+ if(m==="sp"){const o=near(w.v).map(x=>x.p),x=w.v.de===w.p?[]:[w.v.de];
+  return{q:stem+"_____ werden.",h:w.sr,o:shuf([w.p,...x,...o.slice(0,3-x.length)]),a:w.p,info}}
+ if(m==="su")return{q:stem+"_____ werden.",h:`${w.sr} (${w.v.de})`,type:1,ok:v=>norm(v)===norm(w.p),info};
+ if(m==="sg")return{q:w.sr,h:"Koja je rečenica gramatički tačna?",o:shuf([w.de,`${stem}werden ${w.p}.`,`${stem}${w.p} worden.`,w.v.de===w.p?`${stem}${w.p} geworden.`:`${stem}${w.v.de} werden.`]),a:w.de,info:`${info}<br><small>Na kraju: Partizip II + werden</small>`};
+ if(m==="sx")return{q:w.sr,h:"Upiši celu nemačku rečenicu.",type:1,ok:v=>norm(v)===norm(w.de),info};
+ return{q:w.sr,h:"Složi nemačku rečenicu: dodiruj reči redom.",scr:w.de.split(" "),ok:v=>v===w.de,info}}
+function ask(){
+ if(S.i>=S.q.length)return result();
+ const w=S.q[S.i],x=S.x=build(w);S.done=false;S.pick=[];
+ let body;
+ if(x.o)body=`<div class="ans">${x.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</div>`;
+ else if(x.type)body=`<input type="text" id="t" autocomplete="off" autocapitalize="off" spellcheck="false" lang="de"><div class="uml">${["ä","ö","ü","ß"].map(c=>`<button data-u="${c}" aria-label="Ubaci ${c}">${c}</button>`).join("")}</div><button class="go" id="chk" style="margin-top:4px">Proveri</button>`;
+ else{x.tok=shuf(x.scr.map((t,i)=>({t,i})));body=`<div class="built" id="bl" aria-live="polite"></div><div class="toks" id="tk"></div><div class="row" style="margin-top:12px"><button id="und">Poništi</button><button id="chk" class="go" style="margin-top:0">Proveri</button></div>`}
+ app.innerHTML=`<div class="meta"><span>Pitanje ${S.i+1} od ${S.q.length}</span><span>Tačno: ${S.ok}</span></div><div class="bar"><i style="width:${Math.round(S.i/S.q.length*100)}%"></i></div>
+ <div class="card"><div class="q">${x.q}</div><div class="hint">${x.h}</div>${body}<div id="fb" aria-live="polite"></div></div>`;
+ if(x.o)app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>fin(x.o[+b.dataset.k]===x.a,b));
+ else if(x.type){const t=$("#t");t.focus();t.onkeydown=e=>{if(e.key==="Enter"&&!S.done&&t.value.trim())fin(x.ok(t.value))};
+  app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{t.value+=b.dataset.u;t.focus()});$("#chk").onclick=()=>{if(t.value.trim())fin(x.ok(t.value))}}
+ else{const draw=()=>{$("#bl").innerHTML=S.pick.map(i=>`<span>${x.scr[i]}</span>`).join("");
+   $("#tk").innerHTML=x.tok.map(o=>`<button data-i="${o.i}" ${S.pick.includes(o.i)?"disabled":""}>${o.t}</button>`).join("");
+   app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{if(!S.done){S.pick.push(+b.dataset.i);draw()}})};draw();
+  $("#und").onclick=()=>{if(!S.done){S.pick.pop();draw()}};
+  $("#chk").onclick=()=>{if(S.done||S.pick.length<x.scr.length)return;fin(x.ok(S.pick.map(i=>x.scr[i]).join(" ")))}}}
+function fin(good,btn){
+ if(S.done)return;S.done=true;const x=S.x;
+ good?S.ok++:S.wrong.push(S.q[S.i]);
+ app.querySelectorAll("[data-k]").forEach(e=>{e.disabled=true;if(x.o[+e.dataset.k]===x.a)e.classList.add("ok");else if(e===btn)e.classList.add("bad")});
+ app.querySelectorAll("#tk button,#und,#chk,#t").forEach(e=>e.disabled=true);
+ $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}">${good?"Tačno!":"Nije tačno."}<br>${x.info}</div><button class="go" id="nx">${S.i+1>=S.q.length?"Rezultat":"Dalje"}</button>`;
+ $("#nx").focus();$("#nx").onclick=()=>{S.i++;ask()}}
+function result(){
+ const n=S.q.length,pc=Math.round(S.ok/n*100);
+ app.innerHTML=`<h1>Rezultat</h1><div class="card"><div class="score">${S.ok} / ${n}</div><p class="sub">${pc}% tačnih odgovora.</p></div>
+ ${S.wrong.length?`<h2>Za ponavljanje (${S.wrong.length})</h2><div class="card">${S.wrong.map(w=>`<div class="w"><b>${w.de}</b>${w.v?"":` – ${w.p}`}<br>${w.sr}</div>`).join("")}</div><button class="go" id="rw">Vežbaj samo greške</button>`:""}
+ <button class="go plain" id="hm">Nazad na početak</button>`;
+ const r=$("#rw");if(r)r.onclick=()=>{S.q=shuf(S.wrong);S.i=0;S.ok=0;S.wrong=[];ask()};$("#hm").onclick=home}
+home();
+</script>
+</body>
+</html>
