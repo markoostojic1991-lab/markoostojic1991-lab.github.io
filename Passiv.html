@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passiv – kviz</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#5d6677;--line:#d9d5ca;--acc:#b3202a;--ok:#1f7a45;--okbg:#e3f3e9;--bad:#b3202a;--badbg:#fbe6e6;--gold:#c98a00;--onacc:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#15181f;--card:#1e222c;--ink:#eceef3;--mut:#9aa3b5;--line:#343a49;--acc:#ef6a72;--ok:#6fd49b;--okbg:#17352a;--bad:#ff8c92;--badbg:#3b2024;--gold:#e8b53a;--onacc:#15181f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Iowan Old Style",serif}
+main{max-width:620px;margin:0 auto;padding:10px 16px 40px}
+.top{max-width:620px;margin:0 auto;padding:14px 16px 0}.top a{color:var(--mut);text-decoration:none;font-size:.95rem}
+h1{font-size:1.7rem;margin:.2em 0 .1em}h2{font-size:1.05rem;margin:1.4em 0 .5em}
+.sub{color:var(--mut);margin:0 0 1rem}small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;cursor:pointer}
+label.opt small{display:block}
+input{margin-top:6px;accent-color:var(--acc)}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--acc);color:var(--onacc);border-color:var(--acc);width:100%;margin-top:16px;font-weight:bold}
+.plain{background:var(--card);color:var(--ink);border-color:var(--line)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--acc)}
+.meta{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.q{font-size:1.25rem;margin:.5em 0 .2em;font-weight:bold}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.ans{display:grid;gap:10px}.ans button{text-align:left}
+.ans button.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ans button.bad,.fb.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb{border:1px solid;border-radius:10px;padding:12px;margin-top:14px}.fb small{color:inherit;opacity:.85}
+.row{display:flex;gap:10px}.row button{flex:1}
+.score{font-size:2.6rem;font-weight:bold;margin:.1em 0}
+.w{padding:8px 0;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← Početna</a></div>
+<main id="app"></main>
+<script>
+const D=[`In der Stadt werden neue Radwege gebaut. — U gradu se grade nove biciklističke staze.
+Viele Straßen werden in reine Fahrradstraßen umgewandelt. — Mnoge ulice se pretvaraju u čiste biciklističke ulice.
+Gefährliche Kreuzungen werden oft vermieden. — Opasne raskrsnice se često izbegavaju.
+Die Parkmöglichkeiten für Fahrräder werden verbessert. — Mogućnosti parkiranja za bicikle se poboljšavaju.
+Auf den Radwegen wird der Verkehr genau kontrolliert. — Na biciklističkim stazama se saobraćaj pažljivo kontroliše.
+Glasscherben werden schnell von der Straße entfernt. — Komadi stakla se brzo uklanjaju sa puta.
+Ersatzteile werden in diesem Geschäft verkauft. — Rezervni delovi se prodaju u ovoj prodavnici.
+Das Zubehör wird extra bestellt. — Dodatna oprema se posebno naručuje.
+Der Reifendruck wird vor der Fahrt geprüft. — Pritisak u gumama se proverava pre vožnje.
+Die Bremsen und Klingeln werden in der Werkstatt repariert. — Kočnice i zvonca se popravljaju u radionici.
+Die Umwelt wird durch weniger Autos geschützt. — Životna sredina se štiti manjim brojem automobila.
+Energie wird gespart, wenn man Stecker zieht. — Energija se štedi kada se izvuku utikači.
+In vielen Ländern werden neue Gesetze für den Umweltschutz gemacht. — U mnogim zemljama se donose novi zakoni za zaštitu životne sredine.
+Die Luft wird in großen Städten oft verschmutzt. — Vazduh se u velikim gradovima često zagađuje.
+Im Stau wird viel Zeit verloren. — U gužvi se gubi mnogo vremena.
+Die Ergebnisse werden heute veröffentlicht. — Rezultati se danas objavljuju.
+Die Pakete werden am Montag geliefert. — Paketi se isporučuju u ponedeljak.
+In diesem Kurs wird viel Deutsch gelernt. — Na ovom kursu se mnogo uči nemački.
+Hier wird am Sonntag nicht gearbeitet. — Ovde se nedeljom ne radi.
+Die Regeln werden am Anfang erklärt. — Pravila se objašnjavaju na početku.`,
+`In der Stadt wurden neue Radwege gebaut. — U gradu su izgrađene nove biciklističke staze.
+Viele Straßen wurden in reine Fahrradstraßen umgewandelt. — Mnoge ulice su pretvorene u čiste biciklističke ulice.
+Gefährliche Kreuzungen wurden oft vermieden. — Opasne raskrsnice su se često izbegavale.
+Die Parkmöglichkeiten für Fahrräder wurden verbessert. — Mogućnosti parkiranja za bicikle su poboljšane.
+Auf den Radwegen wurde der Verkehr genau kontrolliert. — Na biciklističkim stazama se saobraćaj pažljivo kontrolisao.
+Glasscherben wurden schnell von der Straße entfernt. — Komadi stakla su brzo uklonjeni sa puta.
+Ersatzteile wurden in diesem Geschäft verkauft. — Rezervni delovi su se prodavali u ovoj prodavnici.
+Das Zubehör wurde extra bestellt. — Dodatna oprema je posebno naručena.
+Der Reifendruck wurde vor der Fahrt geprüft. — Pritisak u gumama je proveren pre vožnje.
+Die Bremsen und Klingeln wurden in der Werkstatt repariert. — Kočnice i zvonca su popravljeni u radionici.
+Die Umwelt wurde durch weniger Autos geschützt. — Životna sredina je zaštićena manjim brojem automobila.
+Energie wurde gespart, wenn man Stecker zog. — Energija se štedela kada su se izvlačili utikači.
+In vielen Ländern wurden neue Gesetze für den Umweltschutz gemacht. — U mnogim zemljama su doneti novi zakoni za zaštitu životne sredine.
+Die Luft wurde in großen Städten oft verschmutzt. — Vazduh se u velikim gradovima često zagađivao.
+Im Stau wurde viel Zeit verloren. — U gužvi se izgubilo mnogo vremena.
+Die Ergebnisse wurden gestern veröffentlicht. — Rezultati su juče objavljeni.
+Die Pakete wurden am Montag geliefert. — Paketi su isporučeni u ponedeljak.
+In diesem Kurs wurde viel Deutsch gelernt. — Na ovom kursu se mnogo učio nemački.
+Hier wurde am Sonntag nicht gearbeitet. — Ovde se u nedelju nije radilo.
+Die Regeln wurden am Anfang erklärt. — Pravila su objašnjena na početku.`,
+`In der Stadt sind neue Radwege gebaut worden. — U gradu su izgrađene nove biciklističke staze.
+Viele Straßen sind in reine Fahrradstraßen umgewandelt worden. — Mnoge ulice su pretvorene u čiste biciklističke ulice.
+Gefährliche Kreuzungen sind oft vermieden worden. — Opasne raskrsnice su često izbegnute.
+Die Parkmöglichkeiten für Fahrräder sind verbessert worden. — Mogućnosti parkiranja za bicikle su poboljšane.
+Auf den Radwegen ist der Verkehr genau kontrolliert worden. — Na biciklističkim stazama je saobraćaj pažljivo kontrolisan.
+Glasscherben sind schnell von der Straße entfernt worden. — Komadi stakla su brzo uklonjeni sa puta.
+Ersatzteile sind in diesem Geschäft verkauft worden. — Rezervni delovi su prodati u ovoj prodavnici.
+Das Zubehör ist extra bestellt worden. — Dodatna oprema je posebno naručena.
+Der Reifendruck ist vor der Fahrt geprüft worden. — Pritisak u gumama je proveren pre vožnje.
+Die Bremsen und Klingeln sind in der Werkstatt repariert worden. — Kočnice i zvonca su popravljeni u radionici.
+Die Umwelt ist durch weniger Autos geschützt worden. — Životna sredina je zaštićena manjim brojem automobila.
+Energie ist gespart worden, wenn man Stecker gezogen hat. — Energija je ušteđena kada su izvučeni utikači.
+In vielen Ländern sind neue Gesetze für den Umweltschutz gemacht worden. — U mnogim zemljama su doneti novi zakoni za zaštitu životne sredine.
+Die Luft ist in großen Städten oft verschmutzt worden. — Vazduh je u velikim gradovima često zagađivan.
+Im Stau ist viel Zeit verloren worden. — U gužvi je izgubljeno mnogo vremena.
+Die Ergebnisse sind heute veröffentlicht worden. — Rezultati su danas objavljeni.
+Die Pakete sind am Montag geliefert worden. — Paketi su isporučeni u ponedeljak.
+In diesem Kurs ist viel Deutsch gelernt worden. — Na ovom kursu se mnogo učio nemački.
+Hier ist am Sonntag nicht gearbeitet worden. — Ovde se u nedelju nije radilo.
+Die Regeln sind am Anfang erklärt worden. — Pravila su objašnjena na početku.`,
+`In der Stadt müssen neue Radwege gebaut werden. — U gradu moraju da se grade nove biciklističke staze.
+Viele Straßen können in reine Fahrradstraßen umgewandelt werden. — Mnoge ulice mogu da se pretvore u čiste biciklističke ulice.
+Gefährliche Kreuzungen sollen besser gesichert werden. — Opasne raskrsnice bi trebalo bolje da se obezbede / treba bolje da se obezbede.
+Die Parkmöglichkeiten für Fahrräder müssen verbessert werden. — Mogućnosti parkiranja za bicikle moraju da se poboljšaju.
+Auf den Radwegen darf nicht geparkt werden. — Na biciklističkim stazama ne sme da se parkira.
+Glasscherben müssen schnell von der Straße entfernt werden. — Komadi stakla moraju brzo da se uklone sa puta.
+Ersatzteile können hier bestellt werden. — Rezervni delovi ovde mogu da se naruče.
+Das Zubehör muss extra gekauft werden. — Dodatna oprema mora posebno da se kupi.
+Der Reifendruck soll vor jeder Fahrt geprüft werden. — Pritisak u gumama treba da se proveri pre svake vožnje.
+Die Bremsen müssen sofort repariert werden. — Kočnice moraju odmah da se poprave.
+Die Umwelt muss besser geschützt werden. — Životna sredina mora bolje da se štiti.
+Energie kann leicht gespart werden, wenn man Stecker zieht. — Energija može lako da se uštedi kada se izvuku utikači.
+Neue Gesetze für den Umweltschutz müssen gemacht werden. — Novi zakoni za zaštitu životne sredine moraju da se donesu.
+Die Luftverschmutzung in Städten kann reduziert werden. — Zagađenje vazduha u gradovima može da se smanji.
+Im Stau muss oft viel Geduld gezeigt werden. — U gužvi često mora da se pokaže mnogo strpljenja.
+Die Ergebnisse können heute veröffentlicht werden. — Rezultati danas mogu da se objave.
+Die Pakete sollen morgen geliefert werden. — Paketi bi trebalo sutra da se isporuče / treba sutra da se isporuče.
+In diesem Kurs darf kein Handy benutzt werden. — Na ovom kursu ne sme da se koristi telefon.
+Die Regeln müssen am Anfang erklärt werden. — Pravila moraju da se objasne na početku.
+Dieser Fehler kann leicht vermieden werden. — Ova greška može lako da se izbegne.`];
+const T=["Präsens Passiv","Präteritum Passiv","Perfekt Passiv","Passiv mit Modalverb"];
+const F=["werden / wird + Partizip II","wurde(n) + Partizip II","ist / sind + Partizip II + worden","Modalverb + Partizip II + werden"];
+const OPT=[["werden","wird","wurden","wurde"],["wurden","wurde","werden","wird"],["worden","geworden","wurden","werden"],["werden","worden","geworden","wurden"]];
+const R=[/\b(werden|wird)\b/,/\b(wurden|wurde)\b/,/\bworden\b/];
+const items=D.flatMap((g,gi)=>g.split("\n").map(l=>{const[de,sr]=l.split(" — ");return{de,sr,g:gi}}));
+const MODES=[["tr","Nemački → srpski","Biraš tačan prevod rečenice"],["rt","Srpski → nemački","Biraš tačnu nemačku rečenicu"],["tense","Koje je vreme?","Prepoznaješ Präsens, Präteritum, Perfekt ili modalni Passiv"],["cloze","Dopuni (werden / wurden / worden)","Biraš tačan oblik pomoćnog glagola"]];
+const $=s=>document.querySelector(s),app=$("#app");
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let sel=new Set([0,1,2,3]),mode="tr",count=20,S;
+function build(w){
+ const same=shuf(items.filter(x=>x.g===w.g&&x!==w)).slice(0,3);
+ if(mode==="tr")return{w,q:w.de,h:"Šta znači ova rečenica?",o:shuf([w.sr,...same.map(x=>x.sr)]),a:w.sr};
+ if(mode==="rt")return{w,q:w.sr,h:"Koja je nemačka rečenica tačna?",o:shuf([w.de,...same.map(x=>x.de)]),a:w.de};
+ if(mode==="tense")return{w,q:w.de,h:"U kom je vremenu ova rečenica?",o:T,a:T[w.g]};
+ let a,q;
+ if(w.g<3){a=w.de.match(R[w.g])[0];q=w.de.replace(R[w.g],"_____")}
+ else{const i=w.de.lastIndexOf("werden");a="werden";q=w.de.slice(0,i)+"_____"+w.de.slice(i+6)}
+ return{w,q,h:`${T[w.g]}: ${w.sr}`,o:shuf(OPT[w.g]),a}}
+function home(){
+ app.innerHTML=`<h1>Passiv</h1><p class="sub">Ukupno ${items.length} rečenica.</p>
+ <h2>Vreme</h2><div class="card">${T.map((t,i)=>`<label class="opt"><input type="checkbox" data-g="${i}" ${sel.has(i)?"checked":""}><span>${t}<small>${F[i]} · 20 rečenica</small></span></label>`).join("")}</div>
+ <h2>Vrsta pitanja</h2><div class="card">${MODES.map(m=>`<label class="opt"><input type="radio" name="m" value="${m[0]}" ${mode===m[0]?"checked":""}><span>${m[1]}<small>${m[2]}</small></span></label>`).join("")}</div>
+ <h2>Broj pitanja</h2><div class="card row">${[10,20,0].map(n=>`<button data-n="${n}" style="${count===n?"border-color:var(--acc);font-weight:bold":""}">${n||"Sve"}</button>`).join("")}</div>
+ <button class="go" id="st">Počni kviz</button><p class="sub" id="err" role="alert"></p>`;
+ app.querySelectorAll("[data-g]").forEach(c=>c.onchange=()=>{c.checked?sel.add(+c.dataset.g):sel.delete(+c.dataset.g)});
+ app.querySelectorAll("[name=m]").forEach(r=>r.onchange=()=>mode=r.value);
+ app.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{count=+b.dataset.n;home()});
+ $("#st").onclick=()=>{let p=items.filter(x=>sel.has(x.g));if(!p.length){$("#err").textContent="Izaberi bar jedno vreme.";return}
+  p=shuf(p);if(count)p=p.slice(0,count);begin(p)}}
+function begin(p){S={p,i:0,ok:0,wrong:[],done:false};ask()}
+function ask(){
+ if(S.i>=S.p.length)return result();
+ const x=build(S.p[S.i]);S.x=x;S.done=false;
+ app.innerHTML=`<div class="meta"><span>Pitanje ${S.i+1} od ${S.p.length}</span><span>Tačno: ${S.ok}</span></div><div class="bar"><i style="width:${Math.round(S.i/S.p.length*100)}%"></i></div>
+ <div class="card"><div class="q">${x.q}</div><div class="hint">${x.h}</div><div class="ans">${x.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</div><div id="fb" aria-live="polite"></div></div>`;
+ app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>answer(b))}
+function answer(b){
+ if(S.done)return;S.done=true;const x=S.x,w=x.w,good=x.o[+b.dataset.k]===x.a;
+ good?S.ok++:S.wrong.push(w);
+ app.querySelectorAll("[data-k]").forEach(e=>{e.disabled=true;if(x.o[+e.dataset.k]===x.a)e.classList.add("ok");else if(e===b)e.classList.add("bad")});
+ $("#fb").innerHTML=`<div class="fb ${good?"ok":"bad"}">${good?"Tačno!":"Nije tačno."}<br><b>${w.de}</b><br>${w.sr}<br><small>${T[w.g]}: ${F[w.g]}</small></div><button class="go" id="nx">${S.i+1>=S.p.length?"Rezultat":"Dalje"}</button>`;
+ $("#nx").focus();$("#nx").onclick=()=>{S.i++;ask()}}
+function result(){
+ const n=S.p.length,pc=Math.round(S.ok/n*100);
+ app.innerHTML=`<h1>Rezultat</h1><div class="card"><div class="score">${S.ok} / ${n}</div><p class="sub">${pc}% tačnih odgovora.</p></div>
+ ${S.wrong.length?`<h2>Za ponavljanje (${S.wrong.length})</h2><div class="card">${S.wrong.map(w=>`<div class="w"><b>${w.de}</b><br>${w.sr}<br><small>${T[w.g]}</small></div>`).join("")}</div><button class="go" id="rw">Vežbaj samo greške</button>`:""}
+ <button class="go plain" id="hm">Nazad na početak</button>`;
+ const r=$("#rw");if(r)r.onclick=()=>begin(shuf(S.wrong));$("#hm").onclick=home}
+home();
+</script>
+</body>
+</html>
